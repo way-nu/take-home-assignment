@@ -4,7 +4,7 @@
     "tasks": {
         "build": {
             "dependsOn": ["^build"],
-            "env": ["API_URL"],
+            "env": ["API_URL", "NEXT_PUBLIC_MOCK_API"],
             "inputs": ["$TURBO_DEFAULT$", "!**/*.test.ts", "!test/**", "!.env*"],
             "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
         },
@@ -16,6 +16,9 @@
         "typecheck": {},
         "test": {
             "outputs": []
+        },
+        "e2e": {
+            "cache": false
         }
     }
 }

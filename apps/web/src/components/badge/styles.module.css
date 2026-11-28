@@ -1,0 +1,71 @@
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    border-radius: var(--radius-full);
+    border: var(--border-thin) solid transparent;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.sm {
+    padding: var(--space-0-5) var(--space-2);
+    font-size: var(--font-size-xs);
+}
+
+.md {
+    padding: var(--space-1-5) var(--space-3);
+    font-size: var(--font-size-sm);
+}
+
+.pending {
+    background: var(--status-pending-soft);
+    color: var(--status-pending-strong);
+}
+
+.changed {
+    border-color: var(--status-pending-border);
+    color: var(--status-pending-strong);
+    font-weight: 500;
+}
+
+.gap {
+    background: var(--status-gap-soft);
+    color: var(--status-gap-strong);
+}
+
+.approved {
+    background: var(--status-approved-soft);
+    color: var(--status-approved-strong);
+}
+
+.corrected {
+    background: var(--status-corrected-soft);
+    color: var(--status-corrected-strong);
+}
+
+.carried {
+    background: var(--status-carried-soft);
+    color: var(--status-carried-strong);
+}
+
+.extracting {
+    background: var(--status-extracting-soft);
+    color: var(--status-extracting-strong);
+}
+
+.failed {
+    background: var(--status-gap-soft);
+    color: var(--status-failed-strong);
+}
+
+.neutral {
+    background: var(--color-fill);
+    color: var(--color-text-secondary);
+    font-weight: 500;
+}
+
+.outline {
+    border-color: var(--color-border-strong);
+    color: var(--color-text-muted);
+}

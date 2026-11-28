@@ -1,0 +1,31 @@
+.error {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: flex-start;
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: var(--border-thin) solid var(--status-failed-border);
+    border-radius: var(--radius-xl);
+}
+
+.icon {
+    flex: none;
+    color: var(--status-failed);
+}
+
+.body {
+    flex: 1;
+    min-width: 200px;
+}
+
+.title {
+    font-weight: 600;
+    color: var(--status-failed-strong);
+}
+
+.message {
+    margin-top: var(--space-1);
+    font-size: var(--font-size-md);
+    color: var(--color-text-secondary);
+}

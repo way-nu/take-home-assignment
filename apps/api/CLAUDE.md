@@ -29,7 +29,7 @@ packages/core/src/
 │   │   ├── ports.ts        LlmClient, PdfParser, Clock
 │   │   ├── prompt.ts       system prompt + response schema (pure)
 │   │   ├── validate.ts     evidence + value checks -> value or gap (pure)
-│   │   ├── normalise.ts    per-type normalisers, also used for corrections (pure)
+│   │   ├── (normalisers)   live in @app/contracts (normalise.ts) so the UI can preview corrections
 │   │   ├── diff.ts         carry-over classification (pure)
 │   │   └── ...             errors.ts, constants.ts, index.ts
 │   └── reviews/            approve / correct, review state, copying reviews on carry-over
@@ -82,7 +82,7 @@ apps/worker/src/
 - `repository` → `@app/db` types + the client it is given. The only layer that builds queries.
 - `adapters` → the port interface they implement + their library. Wired only in `container.ts`, never imported by core.
 - Cross-module: call the other module's service through its `index.ts`. Never import another module's repository.
-- Pure files (`prompt.ts`, `validate.ts`, `normalise.ts`, `diff.ts`) import nothing with IO.
+- Pure files (`prompt.ts`, `validate.ts`, `diff.ts`, and `normalise.ts` in contracts) import nothing with IO.
 
 ### Adding a feature
 

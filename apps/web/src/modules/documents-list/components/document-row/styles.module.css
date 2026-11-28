@@ -1,0 +1,76 @@
+.row:not(:last-child) td {
+    border-bottom: var(--border-thin) solid var(--color-border-subtle);
+}
+
+.row:hover td {
+    background: var(--color-surface-muted);
+}
+
+.cell,
+.documentCell,
+.actionCell {
+    padding: var(--space-4-5) var(--space-4);
+    vertical-align: middle;
+}
+
+.documentCell {
+    --title-min-width: 220px;
+    min-width: var(--title-min-width);
+    padding-left: var(--space-5);
+}
+
+.actionCell {
+    padding-right: var(--space-5);
+    text-align: right;
+}
+
+.title {
+    font-weight: 600;
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.title:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+}
+
+.subtitle {
+    margin-top: var(--space-1);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+
+.version {
+    padding: var(--space-0-5) var(--space-2);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+}
+
+.progressText {
+    margin-top: var(--space-2);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.pending {
+    font-weight: 600;
+    color: var(--status-pending-text);
+}
+
+.gap,
+.failed {
+    font-weight: 600;
+    color: var(--status-gap-text);
+}
+
+.done {
+    font-weight: 600;
+    color: var(--status-approved-text);
+}
+
+.plain {
+    color: var(--color-text-secondary);
+}

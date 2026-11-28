@@ -1,0 +1,79 @@
+.card {
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-xl);
+}
+
+.headline {
+    display: flex;
+    gap: var(--space-2-5);
+    align-items: flex-start;
+    color: var(--status-extracting);
+}
+
+.title {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.body {
+    margin-top: var(--space-0-5);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+
+.skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2-5);
+    margin-top: var(--space-4);
+}
+
+.skeletonRow {
+    height: calc(var(--space-12) + var(--space-1));
+    border-radius: var(--radius-lg);
+    background: var(--color-fill);
+    animation: pulse 1.4s ease-in-out infinite;
+}
+
+.failed {
+    border-color: var(--status-failed-border);
+}
+
+.failedRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.failedIcon {
+    flex: none;
+    color: var(--status-failed);
+}
+
+.failedTitle {
+    font-weight: 600;
+    color: var(--status-failed-strong);
+}
+
+.meta {
+    margin-top: var(--space-1-5);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+}
+
+.retryError {
+    margin-top: var(--space-3);
+    font-size: var(--font-size-sm);
+    color: var(--alert-error-text);
+}
+
+@keyframes pulse {
+    50% {
+        opacity: 0.5;
+    }
+}

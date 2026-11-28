@@ -22,3 +22,17 @@ export const ApiErrorBodySchema = z.object({
     detail: z.string(),
 });
 export type ApiErrorBody = z.infer<typeof ApiErrorBodySchema>;
+
+/** The HTTP status each code is sent with. Used by the API's AppError and by the UI's mock. */
+export const ERROR_STATUS: Record<ErrorCode, number> = {
+    validation_failed: 422,
+    invalid_correction: 422,
+    file_too_large: 413,
+    not_a_pdf: 415,
+    document_not_found: 404,
+    value_not_found: 404,
+    route_not_found: 404,
+    version_not_current: 409,
+    not_retryable: 409,
+    internal_error: 500,
+};

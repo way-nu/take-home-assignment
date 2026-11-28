@@ -1,0 +1,117 @@
+.back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    min-height: var(--control-xl);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-md);
+    text-decoration: none;
+}
+
+.back:hover {
+    color: var(--color-text);
+}
+
+.page {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+    padding: var(--space-7) var(--page-gutter) var(--space-12);
+}
+
+.heading {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.type {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+
+.title {
+    margin-top: var(--space-1);
+    font-size: var(--font-size-2xl);
+    font-weight: 600;
+    letter-spacing: var(--letter-spacing-tight);
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+    margin-top: var(--space-3);
+}
+
+.banners {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+}
+
+.summary {
+    margin-top: var(--space-5);
+}
+
+.panes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--pane-gap);
+    align-items: start;
+    margin-top: var(--space-5);
+}
+
+.values {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+}
+
+.group {
+    background: var(--color-surface);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-xl);
+}
+
+.loading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.skeletonTitle,
+.skeletonBlock {
+    border-radius: var(--radius-lg);
+    background: var(--color-border);
+    animation: pulse 1.4s ease-in-out infinite;
+}
+
+.skeletonTitle {
+    width: 40%;
+    height: var(--space-8);
+}
+
+.skeletonBlock {
+    height: calc(var(--space-24) * 3);
+    background: var(--color-surface);
+    border: var(--border-thin) solid var(--color-border);
+}
+
+@keyframes pulse {
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Two panes from 1024 px: values left, document text right. Below that they stack. */
+@media (min-width: 1024px) {
+    .twoPanes {
+        /* Values get the room; the text pane takes ~36%, like the designs. */
+        grid-template-columns: minmax(0, 1fr) clamp(var(--aside-min-width), 36%, var(--aside-max-width));
+    }
+}

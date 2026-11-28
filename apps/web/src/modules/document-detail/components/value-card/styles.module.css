@@ -1,0 +1,102 @@
+.card {
+    padding: var(--space-4-5) var(--space-5);
+    background: var(--color-surface);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-xl);
+    cursor: pointer;
+}
+
+.selected {
+    padding: calc(var(--space-4-5) - var(--border-thin)) calc(var(--space-5) - var(--border-thin));
+    border: var(--border-thick) solid var(--color-inverse);
+}
+
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: space-between;
+}
+
+.labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+}
+
+.field {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+}
+
+.compare {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+}
+
+.caption {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+}
+
+.value {
+    margin-top: var(--space-1);
+}
+
+.quote {
+    margin-top: var(--space-2);
+    padding: var(--space-1-5) var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-fill);
+    color: var(--color-text-secondary);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    overflow-wrap: anywhere;
+}
+
+.quoteSelected {
+    background: var(--status-pending-soft);
+}
+
+.quoteNote {
+    font-family: var(--font-sans);
+    color: var(--status-pending-strong);
+}
+
+.previous {
+    padding-left: var(--space-3);
+    border-left: var(--border-thin) dashed var(--color-border-strong);
+}
+
+.previousReview {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    margin-top: var(--space-2);
+    font-size: var(--font-size-sm);
+}
+
+.approved {
+    color: var(--status-approved-text);
+}
+
+.corrected {
+    color: var(--status-corrected-strong);
+}
+
+.none {
+    color: var(--color-text-muted);
+}
+
+.error {
+    margin-top: var(--space-3);
+}

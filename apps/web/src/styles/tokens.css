@@ -1,40 +1,143 @@
 :root {
-    /* colours */
-    --color-bg: #f7f7f8;
+    /* ---- neutrals ---- */
+    --color-bg: #f7f7f5;
     --color-surface: #ffffff;
+    --color-surface-muted: #fafafa;
+    --color-fill: #f4f4f5;
+    --color-border: #e4e4e7;
+    --color-border-subtle: #f4f4f5;
+    --color-border-strong: #d4d4d8;
+    --color-input-border: #a1a1aa;
     --color-text: #18181b;
+    --color-text-secondary: #3f3f46;
     --color-text-muted: #52525b;
-    --color-border: #d4d4d8;
-    --color-accent: #2563eb;
+    --color-text-faint: #71717a;
+    --color-inverse: #18181b;
+    --color-on-inverse: #ffffff;
+    --color-link: #1d4ed8;
+    --color-link-hover: #1e3a8a;
+    --color-focus: #2563eb;
+    --color-backdrop: rgba(24, 24, 27, 0.45);
+    --color-highlight: #fde68a;
 
-    /* status (every status also has a text label) */
-    --status-pending: #d97706;
-    --status-approved: #16a34a;
-    --status-corrected: #7c3aed;
-    --status-carried: #0891b2;
-    --status-gap: #dc2626;
+    /* ---- status: solid (bars, dots), soft (badge bg), strong (badge text) ---- */
+    --status-pending: #f59e0b;
+    --status-pending-soft: #fef3c7;
+    --status-pending-strong: #92400e;
+    --status-pending-text: #b45309;
+    --status-pending-border: #fcd34d;
+
+    --status-gap: #ef4444;
+    --status-gap-soft: #fee2e2;
+    --status-gap-strong: #991b1b;
+    --status-gap-text: #b91c1c;
+
+    --status-approved: #22c55e;
+    --status-approved-soft: #dcfce7;
+    --status-approved-strong: #166534;
+    --status-approved-text: #15803d;
+
+    --status-corrected: #3b82f6;
+    --status-corrected-soft: #dbeafe;
+    --status-corrected-strong: #1e40af;
+
+    --status-carried: #14b8a6;
+    --status-carried-soft: #ccfbf1;
+    --status-carried-strong: #115e59;
+
+    --status-extracting: #4338ca;
+    --status-extracting-soft: #e0e7ff;
+    --status-extracting-strong: #3730a3;
+    --status-extracting-banner: #eef2ff;
+    --status-extracting-border: #c7d2fe;
+    --status-extracting-ink: #312e81;
+
     --status-failed: #b91c1c;
+    --status-failed-border: #fca5a5;
+    --status-failed-strong: #991b1b;
 
-    /* spacing */
+    /* ---- alerts ---- */
+    --alert-error-bg: #fef2f2;
+    --alert-error-border: #fecaca;
+    --alert-error-text: #7f1d1d;
+    --alert-warning-bg: #fffbeb;
+    --alert-warning-border: #fde68a;
+    --alert-warning-text: #78350f;
+
+    /* ---- actions ---- */
+    --button-confirm: #1d4ed8;
+    --button-confirm-hover: #1e40af;
+    --button-primary-hover: #27272a;
+    --button-secondary-hover: #f4f4f5;
+
+    /* ---- spacing ---- */
+    --space-0-5: 2px;
     --space-1: 4px;
+    --space-1-5: 6px;
     --space-2: 8px;
+    --space-2-5: 10px;
     --space-3: 12px;
+    --space-3-5: 14px;
     --space-4: 16px;
+    --space-4-5: 18px;
+    --space-5: 20px;
     --space-6: 24px;
+    --space-7: 28px;
     --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-24: 96px;
 
-    /* radius */
-    --radius-sm: 4px;
+    /* ---- sizes ---- */
+    --control-sm: 32px;
+    --control-md: 36px;
+    --control-lg: 40px;
+    --control-xl: 44px;
+    --icon-sm: 14px;
+    --icon-md: 16px;
+    --icon-lg: 18px;
+    --icon-xl: 20px;
+    --icon-2xl: 22px;
+    --dot: 10px;
+    --bar-height: 8px;
+    --border-thin: 1px;
+    --border-dashed: 1.5px;
+    --border-thick: 2px;
+
+    /* ---- radius ---- */
+    --radius-xs: 3px;
+    --radius-sm: 6px;
     --radius-md: 8px;
+    --radius-lg: 10px;
+    --radius-xl: 12px;
+    --radius-2xl: 14px;
+    --radius-full: 999px;
 
-    /* type */
+    /* ---- type ---- */
     --font-sans: var(--font-geist-sans), system-ui, sans-serif;
     --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+    --font-size-2xs: 11px;
+    --font-size-xs: 12px;
+    --font-size-code: 12.5px;
     --font-size-sm: 13px;
-    --font-size-md: 15px;
+    --font-size-md: 14px;
+    --font-size-base: 15px;
     --font-size-lg: 18px;
-    --font-size-2xl: 28px;
+    --font-size-xl: 20px;
+    --font-size-2xl: 26px;
+    --line-height-code: 1.7;
+    --letter-spacing-tight: -0.01em;
+    --letter-spacing-caps: 0.05em;
 
-    /* layout */
+    /* ---- elevation ---- */
+    --shadow-dialog: 0 20px 50px rgba(0, 0, 0, 0.18);
+
+    /* ---- layout ---- */
     --content-max-width: 1280px;
+    --page-gutter: var(--space-8);
+    --dialog-max-width: 520px;
+    --pane-gap: var(--space-5);
+    --aside-min-width: 340px;
+    --aside-max-width: 460px;
+    --field-label-width: 210px;
 }

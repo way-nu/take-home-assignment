@@ -1,0 +1,61 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-top: var(--space-3-5);
+    padding-top: var(--space-3-5);
+    border-top: var(--border-thin) solid var(--color-border-subtle);
+}
+
+.fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+}
+
+.label {
+    display: block;
+    margin-bottom: var(--space-1-5);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+}
+
+.optional {
+    font-weight: 400;
+    color: var(--color-text-muted);
+}
+
+.input {
+    width: 100%;
+    height: var(--control-xl);
+    padding: 0 var(--space-3);
+    border: var(--border-thin) solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    font-size: var(--font-size-base);
+}
+
+.valueInput {
+    border-color: var(--color-input-border);
+}
+
+.hint {
+    margin-top: var(--space-1);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+}
+
+.hintMuted {
+    color: var(--color-text-faint);
+}
+
+.explainer {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+}

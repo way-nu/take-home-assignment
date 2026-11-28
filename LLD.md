@@ -238,7 +238,9 @@ Review state of a value comes from its latest review:
 - approve: approved
 - correct: corrected
 
-The progress buckets don't overlap. Gaps also get their own count.
+The progress buckets don't overlap: `pending` counts unreviewed values, `gaps` counts unreviewed gaps, and a reviewed
+gap lands in `approved` (confirmed not in the doc) or `corrected` (a person filled it in). The UI's "Review N" is
+`pending + gaps`.
 
 Value json by type:
 
@@ -269,7 +271,11 @@ error handler.
 | `GET /documents/:id/versions`  |                                                              | `[{version, status, createdAt, extractedAt, error}]`                | 404                                                                             |
 | `GET /health`                  |                                                              | `200 {status: "ok"}` (liveness only; no db/redis check yet)         |                                                                                 |
 
-Doc view:
+Doc view (the full shapes are the zod schemas in `packages/contracts/src/documents.ts` and `values.ts`). Besides the
+fields below it carries `latest` (the newest non-superseded version's summary, for the "v3 extracting…" and "v3 failed"
+banners), `progress` for the shown version, and `attempts` / `updatedAt` for the failed state. List items carry the
+same `latest` and the current version's `progress`.
+
 
 ```json
 {
@@ -472,7 +478,9 @@ Check 7 by type:
 
 ### Normalisers
 
-Shared with review corrections.
+In `packages/contracts/src/normalise.ts` (pure, zod-free), so the server uses them for LLM output and corrections, and
+the UI uses the same code to preview a correction ("Money, saved as 1985.00 USD") before it's sent. Core imports them
+from contracts instead of keeping its own copy.
 
 - money: `5230.29`, `$5,230.29`, `5,230.29 USD` -> `{amount: "5230.29", currency: "USD"}`. Currency only defaults to USD
   if there's a `$` in the evidence
