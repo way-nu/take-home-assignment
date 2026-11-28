@@ -36,6 +36,10 @@ export function createBullmqJobQueue(redisUrl: string): JobQueue {
                 ENQUEUE_TIMEOUT_MS,
             );
         },
+        /** A round trip to Redis (BullMQ 6's client type has no PING; `getVersion` runs INFO). */
+        async ping() {
+            await queue.getVersion();
+        },
         close: () => queue.close(),
     };
 }

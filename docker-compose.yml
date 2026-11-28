@@ -69,7 +69,7 @@ services:
             redis:
                 condition: service_healthy
         healthcheck:
-            test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4000/health"]
+            test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4000/health/ready"]
             interval: 5s
             timeout: 3s
             retries: 10

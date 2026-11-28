@@ -27,7 +27,7 @@ export function createApp(container: Container): Express {
     );
     app.use(express.json());
 
-    app.use(healthRouter());
+    app.use(healthRouter(container.health));
     app.use(documentsRouter(container.documents));
     app.use(valuesRouter(container.reviews));
 

@@ -31,4 +31,10 @@ describe("BullMQ job queue", () => {
         expect(Date.now() - started).toBeLessThan(3000);
         await queue.close();
     });
+
+    it("answers ping when Redis is up (the readiness probe)", async () => {
+        const queue = createBullmqJobQueue(REDIS_URL);
+        await expect(queue.ping()).resolves.toBeUndefined();
+        await queue.close();
+    });
 });

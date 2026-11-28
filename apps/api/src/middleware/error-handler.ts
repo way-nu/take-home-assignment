@@ -1,5 +1,5 @@
 import { ApiErrorBodySchema, type ApiErrorBody } from "@app/contracts";
-import { isAppError } from "@app/core";
+import { isAppError, isDatabaseUnavailable } from "@app/core";
 import type { ErrorRequestHandler, RequestHandler } from "express";
 
 function send(res: Parameters<RequestHandler>[1], status: number, body: ApiErrorBody): void {
@@ -15,7 +15,10 @@ export const notFoundHandler: RequestHandler = (req, res) => {
     send(res, 404, { error: "route_not_found", detail: `No route for ${req.method} ${req.path}` });
 };
 
-/** The one place errors become responses. Known failures keep their code; anything else is a logged 500. */
+/**
+ * The one place errors become responses. Known failures keep their code, an unreachable database is a 503, anything
+ * else is a logged 500.
+ */
 export const errorHandler: ErrorRequestHandler = (err: unknown, req, res, _next) => {
     if (isAppError(err)) {
         if (err.status >= 500) req.log.error({ err }, "app error");
@@ -24,6 +27,11 @@ export const errorHandler: ErrorRequestHandler = (err: unknown, req, res, _next)
     }
     if (isBodyParseError(err)) {
         send(res, 422, { error: "validation_failed", detail: "Request body is not valid JSON" });
+        return;
+    }
+    if (isDatabaseUnavailable(err)) {
+        req.log.error({ err }, "database unavailable");
+        send(res, 503, { error: "service_unavailable", detail: "The server can't reach its database right now" });
         return;
     }
     req.log.error({ err }, "unhandled error");

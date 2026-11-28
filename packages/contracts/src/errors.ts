@@ -11,6 +11,7 @@ export const ERROR_CODES = [
     "route_not_found",
     "version_not_current",
     "not_retryable",
+    "service_unavailable",
     "internal_error",
 ] as const;
 
@@ -34,5 +35,6 @@ export const ERROR_STATUS: Record<ErrorCode, number> = {
     route_not_found: 404,
     version_not_current: 409,
     not_retryable: 409,
+    service_unavailable: 503,
     internal_error: 500,
 };

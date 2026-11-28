@@ -1,8 +1,10 @@
 import { createBullmqJobQueue } from "@app/adapters/bullmq";
 import {
     createDocumentsService,
+    createHealthService,
     createReviewsService,
     type DocumentsService,
+    type HealthService,
     type JobQueue,
     type ReviewsService,
 } from "@app/core";
@@ -18,6 +20,7 @@ export interface Container {
     db: Db;
     documents: DocumentsService;
     reviews: ReviewsService;
+    health: HealthService;
     /** Releases connections on shutdown. */
     close(): Promise<void>;
 }
@@ -38,6 +41,7 @@ export function createContainer(config: Config, overrides: ContainerOverrides = 
         db,
         documents: createDocumentsService({ db, queue, logger }),
         reviews: createReviewsService({ db }),
+        health: createHealthService({ db, queue }),
         close: async () => {
             await queue.close();
             await db.$disconnect();
