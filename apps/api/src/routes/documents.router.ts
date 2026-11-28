@@ -11,7 +11,7 @@ import {
     VersionListSchema,
 } from "@app/contracts";
 import type { DocumentsService } from "@app/core";
-import { Router } from "express";
+import { type RequestHandler, Router } from "express";
 import { uploadedFile, uploadPdf } from "@/middleware/upload";
 import { validated } from "@/middleware/validate";
 
@@ -30,28 +30,39 @@ export function documentsRouter(documents: DocumentsService): Router {
     });
 
     router.get("/documents/:id", async (req, res) => {
-        const { params, query } = validated(req, { params: DocumentParamsSchema, query: DocumentQuerySchema });
+        const { params, query } = validated(req, {
+            params: DocumentParamsSchema,
+            query: DocumentQuerySchema,
+            notFound: "document_not_found",
+        });
         res.json(DocumentViewSchema.parse(await documents.get(params.id, query.version)));
     });
 
     router.get("/documents/:id/versions", async (req, res) => {
-        const { params } = validated(req, { params: DocumentParamsSchema });
+        const { params } = validated(req, { params: DocumentParamsSchema, notFound: "document_not_found" });
         res.json(VersionListSchema.parse(await documents.versions(params.id)));
     });
 
     router.get("/documents/:id/progress", async (req, res) => {
-        const { params } = validated(req, { params: DocumentParamsSchema });
+        const { params } = validated(req, { params: DocumentParamsSchema, notFound: "document_not_found" });
         res.json(ProgressSchema.parse(await documents.progress(params.id)));
     });
 
-    router.post("/documents/:id/versions", uploadPdf, async (req, res) => {
-        const { params } = validated(req, { params: DocumentParamsSchema });
+    /** The document is checked before the file is read: an unknown id is a 404 whatever was uploaded. */
+    const documentExists: RequestHandler = async (req, _res, next) => {
+        const { params } = validated(req, { params: DocumentParamsSchema, notFound: "document_not_found" });
+        await documents.assertExists(params.id);
+        next();
+    };
+
+    router.post("/documents/:id/versions", documentExists, uploadPdf, async (req, res) => {
+        const { params } = validated(req, { params: DocumentParamsSchema, notFound: "document_not_found" });
         const result = await documents.uploadVersion(params.id, uploadedFile(req));
         res.status(202).json(NewVersionResponseSchema.parse(result));
     });
 
     router.post("/documents/:id/retry", async (req, res) => {
-        const { params } = validated(req, { params: DocumentParamsSchema });
+        const { params } = validated(req, { params: DocumentParamsSchema, notFound: "document_not_found" });
         res.status(202).json(RetryResponseSchema.parse(await documents.retry(params.id)));
     });
 

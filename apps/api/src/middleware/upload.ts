@@ -6,6 +6,8 @@ import multer from "multer";
 /** Memory storage: the bytes go straight into the database row; nothing touches the filesystem. */
 const parser = multer({
     storage: multer.memoryStorage(),
+    // busboy decodes filenames as latin1 by default, which garbles anything non-ASCII.
+    defParamCharset: "utf8",
     limits: { fileSize: MAX_UPLOAD_BYTES, files: 1, fields: 5 },
 }).single("file");
 

@@ -2,6 +2,7 @@ import { z } from "zod";
 import {
     CHANGE_STATUSES,
     DOC_TYPES,
+    EXTRACTION_FAILURE_CODES,
     FIELD_TYPES,
     GAP_CODES,
     REVIEW_ACTIONS,
@@ -29,3 +30,6 @@ export type ReviewState = z.infer<typeof ReviewStateSchema>;
 
 export const GapCodeSchema = z.enum(GAP_CODES);
 export type GapCode = z.infer<typeof GapCodeSchema>;
+
+export const ExtractionFailureCodeSchema = z.enum(EXTRACTION_FAILURE_CODES);
+export type ExtractionFailureCode = z.infer<typeof ExtractionFailureCodeSchema>;

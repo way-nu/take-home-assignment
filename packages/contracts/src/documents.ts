@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { DOCUMENT_ID_PATTERN } from "./constants";
 import { DocTypeSchema, VersionStatusSchema } from "./enums";
 import { ValueViewSchema } from "./values";
 
@@ -60,7 +61,8 @@ export const DocumentViewSchema = z.object({
 });
 export type DocumentView = z.infer<typeof DocumentViewSchema>;
 
-export const DocumentParamsSchema = z.object({ id: z.string().min(1) });
+/** Seeded ids (`doc-invoice-001`) and uploaded uuids. Anything else can't name a document (and never reaches SQL). */
+export const DocumentParamsSchema = z.object({ id: z.string().regex(DOCUMENT_ID_PATTERN) });
 export const DocumentQuerySchema = z.object({ version: z.coerce.number().int().positive().optional() });
 
 export const UploadRequestSchema = z.object({

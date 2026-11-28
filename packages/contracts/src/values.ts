@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { MAX_NOTE_LENGTH } from "./constants";
+import { MAX_CORRECTION_LENGTH, MAX_NOTE_LENGTH } from "./constants";
 import { ChangeStatusSchema, FieldTypeSchema, GapCodeSchema, ReviewActionSchema, ReviewStateSchema } from "./enums";
 
 /** Money is a decimal string, never a float. */
@@ -59,14 +59,14 @@ export const ValueViewSchema = z.object({
 });
 export type ValueView = z.infer<typeof ValueViewSchema>;
 
-export const ValueParamsSchema = z.object({ id: z.string().min(1) });
+export const ValueParamsSchema = z.object({ id: z.uuid() });
 
 export const ReviewRequestSchema = z.discriminatedUnion("action", [
     z.object({ action: z.literal("approve") }),
     z.object({
         action: z.literal("correct"),
         /** Raw reviewer input; the server normalises it by the field's type. */
-        value: z.string().trim().min(1),
+        value: z.string().trim().min(1).max(MAX_CORRECTION_LENGTH),
         note: z.string().trim().max(MAX_NOTE_LENGTH).optional(),
     }),
 ]);

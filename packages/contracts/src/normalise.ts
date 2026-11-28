@@ -111,13 +111,18 @@ export function normalisePercent(raw: string): NormaliseResult {
     return { ok: true, value: value.includes(".") ? value.replace(/0+$/, "").replace(/\.$/, "") : value };
 }
 
-/** `24`, `1,200`, `twenty-four (24)` -> `24`. */
+/**
+ * `24`, `1,200`, `twenty-four (24)` -> `24`. Number fields are counts (`term_months`), so only whole numbers
+ * above zero pass: `24.5` and `0` are rejected.
+ */
 export function normaliseNumber(raw: string): NormaliseResult {
     const text = normaliseWhitespace(raw);
     const inParens = /\((\d[\d,]*(?:\.\d+)?)\)/.exec(text);
     const value = decimalString(inParens?.[1] ?? text);
     if (value === null) return fail("not a number");
-    return { ok: true, value: Number(value) };
+    const count = Number(value);
+    if (!Number.isInteger(count) || count <= 0) return fail("not a whole number above zero");
+    return { ok: true, value: count };
 }
 
 export function normaliseString(raw: string): NormaliseResult {

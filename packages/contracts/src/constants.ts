@@ -21,3 +21,20 @@ export const GAP_CODES = [
 export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 /** Longest correction note a reviewer can save. */
 export const MAX_NOTE_LENGTH = 500;
+/** Longest corrected value a reviewer can save (every expected field is far shorter). */
+export const MAX_CORRECTION_LENGTH = 500;
+/** What a document id may look like: letters, digits, `-` and `_`, up to 100 characters. */
+export const DOCUMENT_ID_PATTERN = /^[A-Za-z0-9_-]{1,100}$/;
+
+/** Why a whole extraction run failed; the version's `error` is `<code>: <detail>`. */
+export const EXTRACTION_FAILURE_CODES = [
+    "no_text",
+    "unreadable_pdf",
+    "encrypted_pdf",
+    "llm_error",
+    "llm_timeout",
+    "llm_bad_output",
+    "internal_error",
+] as const;
+/** Failures that come from the file itself: retrying gives the same result, a new version is the fix. */
+export const FILE_FAILURE_CODES = ["no_text", "unreadable_pdf", "encrypted_pdf"] as const;

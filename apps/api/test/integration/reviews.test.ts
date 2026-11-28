@@ -1,3 +1,4 @@
+import { MAX_CORRECTION_LENGTH } from "@app/contracts";
 import { truncateAll } from "@app/db/testing";
 import request from "supertest";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
@@ -89,11 +90,15 @@ describe("POST /values/:id/review", () => {
             await review(doc.due, { action: "correct", value: "next Tuesday" }),
             await review(doc.due, { action: "correct", value: "   " }),
             await review(doc.due, { action: "reject" }),
+            await review("not-a-uuid", { action: "approve" }),
+            await review(doc.total, { action: "correct", value: "1".repeat(MAX_CORRECTION_LENGTH + 1) }),
         ];
         expect(results.map((r) => [r.status, r.body.error])).toEqual([
             [404, "value_not_found"],
             [422, "invalid_correction"],
             [422, "validation_failed"],
+            [422, "validation_failed"],
+            [404, "value_not_found"],
             [422, "validation_failed"],
         ]);
 

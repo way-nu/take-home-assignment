@@ -79,6 +79,8 @@ export interface DocumentsService {
     versions(id: string): Promise<VersionSummary[]>;
     progress(id: string): Promise<Progress>;
     upload(input: { type: DocType; title?: string } & UploadFile, actor?: Actor): Promise<UploadResponse>;
+    /** Throws document_not_found; lets the API reject an unknown id before it reads an upload. */
+    assertExists(id: string): Promise<void>;
     uploadVersion(id: string, file: UploadFile, actor?: Actor): Promise<NewVersionResponse>;
     retry(id: string, actor?: Actor): Promise<RetryResponse>;
 }
@@ -200,11 +202,15 @@ export function createDocumentsService({ db, queue, logger }: DocumentsServiceDe
             return { id, version: 1, status: "queued" };
         },
 
+        async assertExists(id: string): Promise<void> {
+            if (!(await repo.documentExists(db, id))) throw documentNotFound(id);
+        },
+
         /** Supersedes anything still queued/extracting; only the newest upload gets extracted. */
         async uploadVersion(id: string, file: UploadFile, actor: Actor = SYSTEM_ACTOR): Promise<NewVersionResponse> {
-            checkPdf(file);
             const { created, superseded } = await db.$transaction(async (tx) => {
                 if (!(await repo.lockDocument(tx, id))) throw documentNotFound(id);
+                checkPdf(file);
                 const document = await repo.findDocument(tx, id);
                 if (!document) throw documentNotFound(id);
                 const supersededVersions = await repo.supersedeInFlight(tx, id, actor.id);

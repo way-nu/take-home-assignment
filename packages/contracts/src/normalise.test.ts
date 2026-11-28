@@ -56,6 +56,13 @@ describe("normalisePercent / normaliseNumber", () => {
         expect(normaliseNumber("1,200")).toEqual({ ok: true, value: 1200 });
         expect(normaliseNumber("two dozen").ok).toBe(false);
     });
+
+    it("only accepts whole numbers above zero (number fields are counts)", () => {
+        expect(normaliseNumber("24.5").ok).toBe(false);
+        expect(normaliseNumber("0").ok).toBe(false);
+        expect(normaliseNumber("-3").ok).toBe(false);
+        expect(normaliseNumber("24.0")).toEqual({ ok: true, value: 24 });
+    });
 });
 
 describe("normaliseValue", () => {

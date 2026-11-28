@@ -84,7 +84,32 @@ describe("upload", () => {
     });
 });
 
+describe("file names", () => {
+    it("keeps a non-ASCII file name intact (UTF-8, not latin1)", async () => {
+        const name = "फ़ाइल 📄.pdf";
+        const res = await upload("invoice", fixturePdf("invoice-001.pdf"), name);
+        expect(res.status).toBe(202);
+        const { id } = res.body as { id: string };
+        const stored = await db.documentVersion.findFirstOrThrow({ where: { documentId: id } });
+        expect(stored.fileName).toBe(name);
+        expect((await request(app).get(`/documents/${id}`)).body.title).toBe("फ़ाइल 📄");
+    });
+});
+
 describe("new versions", () => {
+    it("answers 404 for an unknown document before looking at the file", async () => {
+        const results = await Promise.all([
+            uploadVersion("doc-missing", Buffer.from("not a pdf"), "notes.pdf"),
+            uploadVersion("doc-missing", fixturePdf("invoice-001.v2.pdf")),
+            uploadVersion("%00", fixturePdf("invoice-001.v2.pdf")),
+        ]);
+        expect(results.map((r) => [r.status, r.body.error])).toEqual([
+            [404, "document_not_found"],
+            [404, "document_not_found"],
+            [404, "document_not_found"],
+        ]);
+    });
+
     it("supersedes whatever is still in flight, and only the newest is enqueued", async () => {
         const { id } = (await upload("invoice", fixturePdf("invoice-001.pdf"))).body as { id: string };
 
@@ -282,11 +307,19 @@ describe("reading an extracted document", () => {
             request(app).get("/documents/nope"),
             request(app).get(`/documents/${id}?version=9`),
             request(app).get(`/documents/${id}?version=abc`),
+            request(app).get("/documents/%00"),
+            request(app).get(`/documents/${"x".repeat(101)}`),
+            request(app).get("/documents/%E2%9C%93/progress"),
+            request(app).post("/documents/%00/retry"),
         ]);
         expect(results.map((r) => [r.status, r.body.error])).toEqual([
             [404, "document_not_found"],
             [404, "document_not_found"],
             [422, "validation_failed"],
+            [404, "document_not_found"],
+            [404, "document_not_found"],
+            [404, "document_not_found"],
+            [404, "document_not_found"],
         ]);
     });
 });

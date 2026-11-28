@@ -8,7 +8,11 @@ export function valuesRouter(reviews: ReviewsService): Router {
 
     /** Approve or correct one value. Reviews are append-only; the latest one wins. */
     router.post("/values/:id/review", async (req, res) => {
-        const { params, body } = validated(req, { params: ValueParamsSchema, body: ReviewRequestSchema });
+        const { params, body } = validated(req, {
+            params: ValueParamsSchema,
+            body: ReviewRequestSchema,
+            notFound: "value_not_found",
+        });
         res.status(201).json(ReviewResponseSchema.parse(await reviews.review(params.id, body)));
     });
 

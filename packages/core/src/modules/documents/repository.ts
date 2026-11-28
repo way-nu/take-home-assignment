@@ -119,6 +119,10 @@ export const documentsRepository = {
         return row?.parsedText ?? null;
     },
 
+    async documentExists(db: DbClient, id: string): Promise<boolean> {
+        return (await db.document.count({ where: { id } })) > 0;
+    },
+
     /** Row lock that serialises uploads, retries and the worker's commit for one document. */
     async lockDocument(tx: DbClient, id: string): Promise<boolean> {
         const rows = await tx.$queryRaw<{ id: string }[]>`
