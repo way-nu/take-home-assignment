@@ -1,0 +1,57 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Documents list",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Upload.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Upload dialog",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Detail.dc.html",
+      "x": 0,
+      "y": 1020,
+      "w": 1440,
+      "h": 1400,
+      "title": "Invoice v2: changed vs carried over",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "DetailGaps.dc.html",
+      "x": 1520,
+      "y": 1020,
+      "w": 1440,
+      "h": 1400,
+      "title": "Market report: gap + correct form",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "States.dc.html",
+      "x": 0,
+      "y": 2540,
+      "w": 1440,
+      "h": 1200,
+      "title": "States: extracting, failed, empty, superseded",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invoice v2 review</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F7F5}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+mark{background:#FDE68A;color:#18181B;border-radius:3px;padding:1px 2px}
+</style>
+</helmet>
+<div style="min-height: 1400px; font-family: Geist, system-ui, sans-serif; color: #18181B; background: #F7F7F5">
+<header style="background: #FFFFFF; border-bottom: 1px solid #E4E4E7">
+<div style="max-width: 1280px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; gap: 12px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 6px; color: #52525B; text-decoration: none; font-size: 14px; min-height: 44px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>Documents
+</a>
+</div>
+</header>
+<main style="max-width: 1280px; margin: 0 auto; padding: 28px 32px 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; justify-content: space-between">
+<div>
+<div style="font-size: 13px; color: #52525B">Invoice</div>
+<h1 style="margin: 4px 0 0; font-size: 26px; font-weight: 600; letter-spacing: -0.01em">Invoice — Meridian Office Supplies</h1>
+<div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<a href="#v1" style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #E4E4E7; background: #FFFFFF; color: #3F3F46; text-decoration: none; font-size: 13px; font-family: 'Geist Mono', monospace">v1</a>
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 8px; background: #18181B; color: #FFFFFF; font-size: 13px; font-family: 'Geist Mono', monospace">v2 · current</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #F4F4F5; color: #3F3F46; font-size: 13px; font-weight: 500"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m5 12 5 5L20 7"></path></svg>Extracted</span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #E4E4E7; background: #FFFFFF; color: #18181B; font: 500 14px Geist, sans-serif; cursor: pointer">Upload new version</button>
+</div>
+</div>
+<div style="margin-top: 20px; padding: 14px 18px; border-radius: 12px; background: #FFFBEB; border: 1px solid #FDE68A; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; font-size: 14px">
+<strong style="font-weight: 600; color: #92400E">2 values changed in v2 and need review.</strong>
+<span style="color: #3F3F46">3 carried over from v1 with their reviews · 0 gaps</span>
+</div>
+<div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section aria-label="Extracted values" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 4px 0 0; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #52525B">Needs review · 2</h2>
+<article style="background: #FFFFFF; border: 1px solid #E4E4E7; border-radius: 12px; padding: 18px 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #52525B">due_date</span>
+<span style="padding: 2px 8px; border-radius: 999px; background: #FEF3C7; color: #92400E; font-size: 12px; font-weight: 600">Pending</span>
+<span style="padding: 2px 8px; border-radius: 999px; border: 1px solid #FCD34D; color: #92400E; font-size: 12px; font-weight: 500">Changed in v2</span>
+</div>
+<div style="display: flex; gap: 8px">
+<button type="button" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #E4E4E7; background: #FFFFFF; font: 500 14px Geist, sans-serif; color: #18181B; cursor: pointer">Correct</button>
+<button type="button" style="height: 40px; padding: 0 16px; border-radius: 8px; border: 0; background: #18181B; font: 500 14px Geist, sans-serif; color: #FFFFFF; cursor: pointer">Approve</button>
+</div>
+</div>
+<div style="margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div>
+<div style="font-size: 12px; color: #52525B">v2 value</div>
+<div style="margin-top: 4px; font-size: 20px; font-weight: 600">13 Nov 2025</div>
+<div style="margin-top: 8px; font-family: 'Geist Mono', monospace; font-size: 13px; background: #F4F4F5; border-radius: 6px; padding: 6px 8px; color: #3F3F46">“Due Date: 2025-11-13”</div>
+</div>
+<div style="border-left: 1px dashed #D4D4D8; padding-left: 12px">
+<div style="font-size: 12px; color: #52525B">v1 value</div>
+<div style="margin-top: 4px; font-size: 20px; font-weight: 500; color: #52525B; text-decoration: line-through">14 Oct 2025</div>
+<div style="margin-top: 8px; font-size: 13px; color: #15803D; display: flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m5 12 5 5L20 7"></path></svg>Approved on v1</div>
+</div>
+</div>
+</article>
+<article style="background: #FFFFFF; border: 2px solid #18181B; border-radius: 12px; padding: 17px 19px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #52525B">total_amount</span>
+<span style="padding: 2px 8px; border-radius: 999px; background: #FEF3C7; color: #92400E; font-size: 12px; font-weight: 600">Pending</span>
+<span style="padding: 2px 8px; border-radius: 999px; border: 1px solid #FCD34D; color: #92400E; font-size: 12px; font-weight: 500">Changed in v2</span>
+</div>
+<div style="display: flex; gap: 8px">
+<button type="button" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #E4E4E7; background: #FFFFFF; font: 500 14px Geist, sans-serif; color: #18181B; cursor: pointer">Correct</button>
+<button type="button" style="height: 40px; padding: 0 16px; border-radius: 8px; border: 0; background: #18181B; font: 500 14px Geist, sans-serif; color: #FFFFFF; cursor: pointer">Approve</button>
+</div>
+</div>
+<div style="margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div>
+<div style="font-size: 12px; color: #52525B">v2 value</div>
+<div style="margin-top: 4px; font-size: 20px; font-weight: 600">$6,126.45 <span style="font-size: 13px; font-weight: 500; color: #52525B">USD</span></div>
+<div style="margin-top: 8px; font-family: 'Geist Mono', monospace; font-size: 13px; background: #FEF3C7; border-radius: 6px; padding: 6px 8px; color: #3F3F46">“Total Due: $6,126.45” <span style="font-family: Geist, sans-serif; color: #92400E">· highlighted</span></div>
+</div>
+<div style="border-left: 1px dashed #D4D4D8; padding-left: 12px">
+<div style="font-size: 12px; color: #52525B">v1 value</div>
+<div style="margin-top: 4px; font-size: 20px; font-weight: 500; color: #52525B; text-decoration: line-through">$5,230.29</div>
+<div style="margin-top: 8px; font-size: 13px; color: #15803D; display: flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m5 12 5 5L20 7"></path></svg>Approved on v1</div>
+</div>
+</div>
+</article>
+<h2 style="margin: 16px 0 0; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #52525B; display: flex; align-items: center; gap: 6px">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>Carried over from v1 · 3
+</h2>
+<div style="background: #FFFFFF; border: 1px solid #E4E4E7; border-radius: 12px">
+<div style="padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; border-bottom: 1px solid #F4F4F5">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #52525B; width: 130px">invoice_number</span>
+<span style="font-weight: 600; flex: 1">INV-2025-0847</span>
+<span style="padding: 2px 8px; border-radius: 999px; background: #CCFBF1; color: #115E59; font-size: 12px; font-weight: 600">Carried over · Approved</span>
+</div>
+<div style="padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; border-bottom: 1px solid #F4F4F5">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #52525B; width: 130px">issue_date</span>
+<span style="font-weight: 600; flex: 1">14 Sep 2025</span>
+<span style="padding: 2px 8px; border-radius: 999px; background: #CCFBF1; color: #115E59; font-size: 12px; font-weight: 600">Carried over · Approved</span>
+</div>
+<div style="padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #52525B; width: 130px">vendor_name</span>
+<span style="flex: 1; min-width: 220px">
+<span style="font-weight: 600">Meridian Office Supplies LLC</span>
+<span style="display: block; margin-top: 2px; font-size: 13px; color: #52525B">Extracted as “MERIDIAN OFFICE SUPPLIES LLC” · note: casing as registered</span>
+</span>
+<span style="padding: 2px 8px; border-radius: 999px; background: #CCFBF1; color: #115E59; font-size: 12px; font-weight: 600">Carried over · Corrected</span>
+</div>
+</div>
+</section>
+<aside aria-label="Document text" style="flex: 1 1 400px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E4E7; border-radius: 12px; overflow: hidden">
+<div style="padding: 12px 16px; border-bottom: 1px solid #E4E4E7; display: flex; justify-content: space-between; align-items: center; font-size: 13px">
+<span style="font-weight: 600">Document text · v2</span>
+<span style="color: #52525B">Showing quote for total_amount</span>
+</div>
+<pre style="margin: 0; padding: 16px; font-family: 'Geist Mono', monospace; font-size: 12.5px; line-height: 1.7; color: #3F3F46; white-space: pre-wrap; overflow-x: auto">MERIDIAN OFFICE SUPPLIES LLC
+482 Commerce Way, Suite 210
+Eastport, CA 94702
+INVOICE (REVISED)
+Invoice Number: INV-2025-0847
+Issue Date: 2025-09-14
+Due Date: 2025-11-13
+Payment Terms: Net 60
+Bill To:
+Lomi Labs Inc.
+900 Mission Street, Floor 5
+San Francisco, CA 94103
+Description Qty Unit Price Amount
+----------------------------------------
+Standing desk, model SD-400 4 $589.00 $2,356.00
+Ergonomic chair, model EC-220 6 $412.50 $2,475.00
+Monitor arm, dual, model MA-2 6 $89.00 $534.00
+Delivery and assembly 1 $275.00 $275.00
+----------------------------------------
+Subtotal: $5,640.00
+Sales Tax (8.625%): $486.45
+<mark>Total Due: $6,126.45</mark>
+This revised invoice supersedes the version issued on 2025-09-14 and
+reflects two additional ergonomic chairs and updated payment terms.
+Please reference the invoice number on all payments.
+Payments by ACH to the account on file. A late fee of 1.5% per month
+applies to balances outstanding past the due date.</pre>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

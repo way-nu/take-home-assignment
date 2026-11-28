@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Upload document</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F7F5}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+</style>
+</helmet>
+<div style="position: relative; min-height: 900px; font-family: Geist, system-ui, sans-serif; color: #18181B; background: #F7F7F5">
+<header style="background: #FFFFFF; border-bottom: 1px solid #E4E4E7">
+<div style="max-width: 1280px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; justify-content: space-between">
+<span style="font-weight: 600; font-size: 15px">Extract Review</span>
+<span style="height: 40px; width: 170px; border-radius: 8px; background: #18181B"></span>
+</div>
+</header>
+<div style="max-width: 1280px; margin: 0 auto; padding: 32px; display: flex; flex-direction: column; gap: 12px" aria-hidden="true">
+<div style="height: 28px; width: 180px; border-radius: 6px; background: #E4E4E7"></div>
+<div style="height: 300px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E4E4E7"></div>
+</div>
+<div style="position: absolute; inset: 0; background: rgba(24, 24, 27, 0.45); display: flex; align-items: flex-start; justify-content: center; padding: 96px 16px">
+<section role="dialog" aria-modal="true" aria-labelledby="upload-title" style="width: 100%; max-width: 520px; background: #FFFFFF; border-radius: 14px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18); overflow: hidden">
+<div style="padding: 22px 24px 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div>
+<h2 id="upload-title" style="margin: 0; font-size: 18px; font-weight: 600">Upload document</h2>
+<p style="margin: 6px 0 0; font-size: 14px; color: #52525B">Pick the type so we know which fields to extract.</p>
+</div>
+<a href="Main.dc.html" aria-label="Close" style="display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 8px; color: #52525B">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+</a>
+</div>
+<form style="padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 20px">
+<fieldset style="border: 0; margin: 0; padding: 0">
+<legend style="font-size: 13px; font-weight: 600; margin-bottom: 8px">Document type</legend>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<label style="display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid #E4E4E7; border-radius: 10px; cursor: pointer">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500"><input type="radio" name="type" value="invoice"> Invoice</span>
+<span style="font-size: 12px; color: #52525B">5 fields</span>
+</label>
+<label style="display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 2px solid #18181B; border-radius: 10px; cursor: pointer; background: #FAFAFA">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500"><input type="radio" name="type" value="lease" checked=""> Lease</span>
+<span style="font-size: 12px; color: #52525B">5 fields</span>
+</label>
+<label style="display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid #E4E4E7; border-radius: 10px; cursor: pointer">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500"><input type="radio" name="type" value="market_report"> Market report</span>
+<span style="font-size: 12px; color: #52525B">6 fields</span>
+</label>
+</div>
+</fieldset>
+<div>
+<label for="file" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px">PDF file</label>
+<div style="border: 1.5px dashed #D4D4D8; border-radius: 10px; padding: 16px; display: flex; align-items: center; gap: 12px; background: #FAFAFA">
+<div style="width: 40px; height: 40px; border-radius: 8px; background: #FEE2E2; color: #B91C1C; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">PDF</div>
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 14px; font-weight: 500; font-family: 'Geist Mono', monospace">lease-excerpt-001.pdf</div>
+<div style="font-size: 12px; color: #52525B; margin-top: 2px">1.7 KB · ready to upload</div>
+</div>
+<input id="file" type="file" accept="application/pdf" style="position: absolute; left: -9999px">
+<span style="font-size: 13px; font-weight: 500; color: #1D4ED8">Change</span>
+</div>
+<p style="margin: 8px 0 0; font-size: 12px; color: #52525B">PDF only, up to 10 MB. Extraction runs in the background, you can close this right away.</p>
+</div>
+<div style="display: flex; justify-content: flex-end; gap: 8px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #E4E4E7; color: #3F3F46; text-decoration: none; font-weight: 500; font-size: 14px">Cancel</a>
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 8px; background: #18181B; color: #FFFFFF; text-decoration: none; font-weight: 500; font-size: 14px">Upload and extract</a>
+</div>
+</form>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

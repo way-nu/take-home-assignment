@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Screen states</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F7F5}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+</style>
+</helmet>
+<div style="min-height: 1200px; font-family: Geist, system-ui, sans-serif; color: #18181B; background: #F7F7F5">
+<main style="max-width: 1280px; margin: 0 auto; padding: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between">
+<h1 style="margin: 0; font-size: 26px; font-weight: 600">States</h1>
+<a href="Main.dc.html" style="font-size: 14px">Back to documents</a>
+</div>
+<div style="margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+
+<section style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<h2 style="margin: 0; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #52525B">Detail · extracting</h2>
+<div style="background: #FFFFFF; border: 1px solid #E4E4E7; border-radius: 12px; padding: 20px">
+<div style="display: flex; align-items: center; gap: 10px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4338CA" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.2-8.56"></path></svg>
+<div>
+<div style="font-weight: 600">Extracting values from the lease…</div>
+<div style="font-size: 13px; color: #52525B; margin-top: 2px">Usually a few seconds. You can leave this page; it keeps going.</div>
+</div>
+</div>
+<div style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px" aria-hidden="true">
+<div style="height: 52px; border-radius: 10px; background: #F4F4F5"></div>
+<div style="height: 52px; border-radius: 10px; background: #F4F4F5"></div>
+<div style="height: 52px; border-radius: 10px; background: #F4F4F5"></div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<h2 style="margin: 0; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #52525B">Detail · failed</h2>
+<div style="background: #FFFFFF; border: 1px solid #FCA5A5; border-radius: 12px; padding: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; justify-content: space-between">
+<div style="display: flex; gap: 10px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+<div>
+<div style="font-weight: 600; color: #991B1B">Extraction failed</div>
+<div style="font-size: 14px; color: #3F3F46; margin-top: 4px">The model didn't respond in time. Nothing was saved for this version.</div>
+<div style="font-size: 12px; color: #52525B; margin-top: 6px; font-family: 'Geist Mono', monospace">llm_timeout · attempt 3 of 3 · 10:42</div>
+</div>
+</div>
+<button type="button" style="height: 44px; padding: 0 16px; border-radius: 8px; border: 0; background: #18181B; color: #FFFFFF; font: 500 14px Geist, sans-serif; cursor: pointer">Retry extraction</button>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<h2 style="margin: 0; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #52525B">Detail · newer version running</h2>
+<div style="background: #EEF2FF; border: 1px solid #C7D2FE; border-radius: 12px; padding: 16px 20px; display: flex; gap: 10px; align-items: flex-start">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4338CA" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.2-8.56"></path></svg>
+<div style="font-size: 14px; color: #312E81">
+<div style="font-weight: 600">v3 is extracting</div>
+<div style="margin-top: 4px">You're still reviewing v2. Reviews you make now carry over to v3 wherever the evidence didn't change.</div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<h2 style="margin: 0; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #52525B">Detail · version history</h2>
+<div style="background: #FFFFFF; border: 1px solid #E4E4E7; border-radius: 12px">
+<div style="padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; border-bottom: 1px solid #F4F4F5">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; width: 32px">v4</span>
+<span style="flex: 1; font-size: 14px">Uploaded 10:51</span>
+<span style="padding: 2px 8px; border-radius: 999px; background: #E0E7FF; color: #3730A3; font-size: 12px; font-weight: 600">Extracting</span>
+</div>
+<div style="padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; border-bottom: 1px solid #F4F4F5; color: #71717A">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; width: 32px">v3</span>
+<span style="flex: 1; font-size: 14px">Uploaded 10:50 · replaced before extraction finished</span>
+<span style="padding: 2px 8px; border-radius: 999px; border: 1px solid #D4D4D8; color: #52525B; font-size: 12px; font-weight: 600">Superseded</span>
+</div>
+<div style="padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; border-bottom: 1px solid #F4F4F5">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; width: 32px">v2</span>
+<span style="flex: 1; font-size: 14px">Extracted 10:31 · 2 reviewed, 3 carried over</span>
+<a href="Detail.dc.html" style="font-size: 13px">View</a>
+</div>
+<div style="padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; width: 32px">v1</span>
+<span style="flex: 1; font-size: 14px">Extracted 10:02 · 5 reviewed · read-only</span>
+<a href="#v1" style="font-size: 13px">View</a>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<h2 style="margin: 0; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #52525B">List · empty</h2>
+<div style="background: #FFFFFF; border: 1px solid #E4E4E7; border-radius: 12px; padding: 40px 24px; text-align: center">
+<div style="width: 48px; height: 48px; margin: 0 auto; border-radius: 12px; background: #F4F4F5; display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#52525B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg>
+</div>
+<div style="margin-top: 12px; font-weight: 600">No documents yet</div>
+<p style="margin: 6px auto 16px; max-width: 320px; font-size: 14px; color: #52525B">Upload an invoice, lease or market report and its key values will be ready to review in a few seconds.</p>
+<a href="Upload.dc.html" style="display: inline-flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 8px; background: #18181B; color: #FFFFFF; text-decoration: none; font-weight: 500; font-size: 14px">Upload document</a>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<h2 style="margin: 0; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #52525B">Errors · upload and review</h2>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div role="alert" style="background: #FEF2F2; border: 1px solid #FECACA; border-radius: 10px; padding: 12px 16px; font-size: 14px; color: #7F1D1D">
+<strong style="font-weight: 600">That file isn't a PDF.</strong> Pick a .pdf file and try again.
+</div>
+<div role="alert" style="background: #FEF2F2; border: 1px solid #FECACA; border-radius: 10px; padding: 12px 16px; font-size: 14px; color: #7F1D1D">
+<strong style="font-weight: 600">File is too large.</strong> PDFs can be up to 10 MB.
+</div>
+<div role="alert" style="background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 10px; padding: 12px 16px; font-size: 14px; color: #78350F; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between">
+<span><strong style="font-weight: 600">A newer version finished extracting.</strong> This review wasn't saved.</span>
+<a href="Detail.dc.html" style="font-weight: 600; color: #92400E">Open latest version</a>
+</div>
+<div role="alert" style="background: #FEF2F2; border: 1px solid #FECACA; border-radius: 10px; padding: 12px 16px; font-size: 14px; color: #7F1D1D">
+<strong style="font-weight: 600">That doesn't look like a date.</strong> Use a format like 2025-11-13.
+</div>
+</div>
+</section>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
