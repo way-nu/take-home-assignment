@@ -35,11 +35,13 @@ export function sortByAttention(documents: readonly DocumentListItem[]): Documen
 
 export function summarize(documents: readonly DocumentListItem[]): string {
     const needReview = documents.filter((d) => needsReviewCount(d) > 0).length;
-    const running = documents.filter((d) => isInProgress(d.latest.status)).length;
+    const queued = documents.filter((d) => d.latest.status === "queued").length;
+    const extracting = documents.filter((d) => d.latest.status === "extracting").length;
     const failed = documents.filter((d) => d.latest.status === "failed").length;
     const parts = [plural(documents.length, "document")];
     if (needReview) parts.push(`${needReview} need${needReview === 1 ? "s" : ""} review`);
-    if (running) parts.push(`${running} extracting`);
+    if (extracting) parts.push(`${extracting} extracting`);
+    if (queued) parts.push(`${queued} queued`);
     if (failed) parts.push(`${failed} failed`);
     return parts.join(" · ");
 }

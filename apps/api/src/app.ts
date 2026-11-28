@@ -4,6 +4,7 @@ import helmet from "helmet";
 import { pinoHttp } from "pino-http";
 import type { Container } from "@/container";
 import { errorHandler, notFoundHandler } from "@/middleware/error-handler";
+import { documentsRouter } from "@/routes/documents.router";
 import { healthRouter } from "@/routes/health.router";
 
 const REQUEST_ID_HEADER = "x-request-id";
@@ -26,6 +27,7 @@ export function createApp(container: Container): Express {
     app.use(express.json());
 
     app.use(healthRouter());
+    app.use(documentsRouter(container.documents));
 
     app.use(notFoundHandler);
     app.use(errorHandler);

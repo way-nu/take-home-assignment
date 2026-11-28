@@ -160,8 +160,9 @@ tests.
   the global error handler. Codes live in `contracts/errors.ts` and are part of the API contract; the UI maps them to
   friendly text. Unknown errors become `internal_error` (500) with a generic detail; the real error goes to the log.
 - Express 5 forwards rejected promises to the error handler, so routers don't wrap handlers in try/catch.
-- Validation: `validate({ params, query, body })` middleware with contracts schemas; failures are 422
-  `validation_failed`.
+- Validation: `validated(req, { params, query, body })` (`middleware/validate.ts`) parses each part with its
+  contracts schema inside the handler and returns typed values; failures are 422 `validation_failed`. Uploads go through
+  `uploadPdf` (multer, memory storage, 10 MB, one `file` field) and `uploadedFile(req)`.
 
 ## Security
 

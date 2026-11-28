@@ -314,6 +314,14 @@ Notes:
 - Gaps can be reviewed. correct = a person fills in the value, approve = confirmed it's not in the doc.
 - Corrections go through the same normaliser as LLM output, so "$1,985" becomes `{amount: "1985.00", currency: "USD"}`.
 - Next rewrites `/api/*` to the API, so there's no CORS setup.
+- Enqueue happens after the commit and is bounded (2 s, then the upload still returns 202): while Redis is down the
+  version just stays `queued` and the reconciler re-adds it. A failed enqueue is logged, never returned to the client.
+- New version, retry and the worker's commit take `SELECT ... FOR UPDATE` on the document row, so two retries at once
+  give one 202 and one 409, and a new upload can't interleave with a commit.
+- Retry resets `attempts` to 0 (a fresh budget for the reconciler's MAX_ATTEMPTS) and clears the error.
+- `GET /documents/:id/progress` reports the current version; before anything is extracted it returns zeros for the
+  latest version.
+- Uploads get a uuid id; the title defaults to the file name ("invoice-001.pdf" -> "invoice 001").
 
 ## Version lifecycle
 

@@ -1,10 +1,8 @@
 import request from "supertest";
 import { describe, expect, it } from "vitest";
-import { createApp } from "@/app";
-import { parseConfig } from "@/config";
-import { createContainer } from "@/container";
+import { createTestApp } from "./support";
 
-const app = createApp(createContainer(parseConfig({ NODE_ENV: "test", LOG_LEVEL: "silent" })));
+const { app } = createTestApp();
 
 describe("GET /health", () => {
     it("returns 200 ok", async () => {

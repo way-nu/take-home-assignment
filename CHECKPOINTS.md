@@ -9,8 +9,8 @@ Status: ✅ done · 🔄 in progress · ⏳ next
 | #   | Checkpoint                         | Status |
 | --- | ---------------------------------- | ------ |
 | CP1 | Data foundation                    | ✅     |
-| CP2 | Documents API + upload             | ⏳ next |
-| CP3 | Extraction worker                  | ⏳     |
+| CP2 | Documents API + upload             | ✅     |
+| CP3 | Extraction worker                  | ⏳ next |
 | CP4 | Review + carry-over, full UI on API | ⏳     |
 | CP5 | Resilience checks + README         | ⏳     |
 

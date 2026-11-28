@@ -8,5 +8,7 @@ allowBuilds:
     esbuild: true
     sharp: true
     unrs-resolver: true
+    # Optional native speed-up for msgpackr (BullMQ); the JS fallback is fine.
+    msgpackr-extract: false
     skills: false
     tsdown: false

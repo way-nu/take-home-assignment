@@ -31,7 +31,7 @@ describe("documents list logic", () => {
         const sorted = sortByAttention(await documentsMock.list());
         expect(sorted[0]?.id).toBe(failed.id);
         expect(sorted.at(-2)?.id).toBe(running.id);
-        expect(summarize(sorted)).toBe("5 documents · 2 need review · 1 extracting · 1 failed");
+        expect(summarize(sorted)).toBe("5 documents · 2 need review · 1 queued · 1 failed");
     });
 
     it("describes each row", async () => {
