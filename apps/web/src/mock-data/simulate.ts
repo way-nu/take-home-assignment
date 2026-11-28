@@ -16,6 +16,7 @@ import { ApiError } from "@/services/api-error";
 import { FIXTURES, SEED_DOCUMENTS, type FixtureField } from "@/mock-data/fixtures/documents";
 import { SEED_REVIEWS } from "@/mock-data/fixtures/reviews";
 import { extractionMs, scenario } from "./control";
+import { EXTRACTION_FAILURE_ERRORS } from "./scenarios";
 import {
     db,
     newId,
@@ -29,7 +30,6 @@ import {
 
 /** How long an upload sits in `queued` before the "worker" claims it. */
 const QUEUED_MS = 400;
-const FAILURE_ERROR = "llm_timeout: Gemini didn't respond within 60 s";
 
 const iso = (ms: number): string => new Date(ms).toISOString();
 
@@ -141,6 +141,11 @@ function commitExtraction(state: MockState, version: MockVersion, at: number): v
     version.updatedAt = iso(at);
 }
 
+function failureErrorOf(name: string | null | undefined): string | null {
+    if (!name || !(name in EXTRACTION_FAILURE_ERRORS)) return null;
+    return EXTRACTION_FAILURE_ERRORS[name as keyof typeof EXTRACTION_FAILURE_ERRORS];
+}
+
 /** Moves every queued/extracting version forward to `now`. Called before every mock read and write. */
 export function advance(now: number = Date.now()): void {
     const state = db();
@@ -156,9 +161,10 @@ export function advance(now: number = Date.now()): void {
         if (version.status === "extracting" && scenario("extraction") !== "stuck") {
             const doneAt = version.phaseStartedAt + extractionMs();
             if (now >= doneAt) {
-                if (scenario("extraction") === "failed") {
+                const failure = failureErrorOf(scenario("extraction"));
+                if (failure) {
                     version.status = "failed";
-                    version.error = FAILURE_ERROR;
+                    version.error = failure;
                     version.updatedAt = iso(doneAt);
                 } else {
                     commitExtraction(state, version, doneAt);

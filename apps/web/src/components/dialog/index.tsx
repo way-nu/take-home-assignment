@@ -3,6 +3,7 @@
 import * as RadixDialog from "@radix-ui/react-dialog";
 import type { ReactNode } from "react";
 import { Icon } from "@/components/icon";
+import { useReturnFocus } from "./hooks";
 import styles from "./styles.module.css";
 
 interface DialogProps {
@@ -16,11 +17,17 @@ interface DialogProps {
 
 /** Radix handles focus trap, Escape and aria; this only styles it. */
 export function Dialog({ open, onOpenChange, title, description, children, testId }: DialogProps) {
+    const focus = useReturnFocus();
     return (
         <RadixDialog.Root open={open} onOpenChange={onOpenChange}>
             <RadixDialog.Portal>
                 <RadixDialog.Overlay className={styles.overlay} />
-                <RadixDialog.Content className={styles.content} data-testid={testId}>
+                <RadixDialog.Content
+                    className={styles.content}
+                    data-testid={testId}
+                    onOpenAutoFocus={focus.onOpenAutoFocus}
+                    onCloseAutoFocus={focus.onCloseAutoFocus}
+                >
                     <div className={styles.header}>
                         <div>
                             <RadixDialog.Title className={styles.title}>{title}</RadixDialog.Title>

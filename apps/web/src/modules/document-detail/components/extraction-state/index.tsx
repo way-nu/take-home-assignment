@@ -5,7 +5,8 @@ import { Button } from "@/components/button";
 import { Icon } from "@/components/icon";
 import { Spinner } from "@/components/spinner";
 import { formatClock } from "@/lib/format";
-import { RETRY_ERROR_FALLBACK, RETRY_ERROR_TEXT } from "@/modules/document-detail/constants";
+import { RETRY_ERROR_FALLBACK, RETRY_ERROR_TEXT, SLOW_EXTRACTION_TEXT } from "@/modules/document-detail/constants";
+import { failureCopyOf, useIsSlow } from "./hooks";
 import styles from "./styles.module.css";
 
 const SKELETON_ROWS = 3;
@@ -20,18 +21,22 @@ interface ExtractionStateProps {
 /** What the values column shows while a version has no values: queued, extracting, failed or superseded. */
 export function ExtractionState({ view, onRetry, retrying, retryError }: ExtractionStateProps) {
     const typeLabel = DOC_TYPE_LABELS[view.type].toLowerCase();
+    const slow = useIsSlow(view);
 
     if (view.status === "failed") {
         const canRetry = view.version === view.latest.version;
+        const copy = failureCopyOf(view);
         return (
             <div className={`${styles.card} ${styles.failed}`} data-testid="document-detail-failed">
                 <div className={styles.failedRow}>
                     <div className={styles.headline}>
                         <Icon name="alert" size="xl" className={styles.failedIcon} />
                         <div>
-                            <div className={styles.failedTitle}>Extraction failed</div>
-                            <div className={styles.body}>
-                                Nothing was saved for this version. Retrying runs it again.
+                            <div className={styles.failedTitle} data-testid="document-detail-failed-title">
+                                {copy.title}
+                            </div>
+                            <div className={styles.body} data-testid="document-detail-failed-body">
+                                {copy.body}
                             </div>
                             {view.error ? (
                                 <div className={styles.meta} data-testid="document-detail-failed-error">
@@ -42,7 +47,7 @@ export function ExtractionState({ view, onRetry, retrying, retryError }: Extract
                     </div>
                     {canRetry ? (
                         <Button
-                            variant="primary"
+                            variant={copy.fileProblem ? "secondary" : "primary"}
                             size="lg"
                             onClick={onRetry}
                             disabled={retrying}
@@ -82,6 +87,11 @@ export function ExtractionState({ view, onRetry, retrying, retryError }: Extract
                         {queued ? `Waiting to extract the ${typeLabel}…` : `Extracting values from the ${typeLabel}…`}
                     </div>
                     <div className={styles.body}>Usually a few seconds. You can leave this page; it keeps going.</div>
+                    {slow ? (
+                        <div className={styles.slow} role="status" data-testid="document-detail-slow">
+                            {SLOW_EXTRACTION_TEXT}
+                        </div>
+                    ) : null}
                 </div>
             </div>
             <div className={styles.skeleton} aria-hidden="true">

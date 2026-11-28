@@ -8,7 +8,9 @@ import { useCorrectForm } from "./hooks";
 import styles from "./styles.module.css";
 
 export function CorrectForm({ value, detail }: { value: ValueView; detail: DocumentDetailState }) {
-    const form = useCorrectForm(value);
+    const form = useCorrectForm(value, detail.draftFor(value.field), (raw, note) =>
+        detail.keepDraft(value.field, raw, note),
+    );
     const row = rowStateOf(value, detail);
     const valueId = `correct-value-${value.id}`;
     const noteId = `correct-note-${value.id}`;
@@ -32,6 +34,7 @@ export function CorrectForm({ value, detail }: { value: ValueView; detail: Docum
                         className={`${styles.input} ${styles.valueInput}`}
                         value={form.raw}
                         onChange={(event) => form.setRaw(event.target.value)}
+                        maxLength={form.maxLength}
                         autoFocus
                         autoComplete="off"
                         aria-describedby={`${valueId}-hint`}
@@ -54,6 +57,7 @@ export function CorrectForm({ value, detail }: { value: ValueView; detail: Docum
                         className={styles.input}
                         value={form.note}
                         onChange={(event) => form.setNote(event.target.value)}
+                        maxLength={form.noteMaxLength}
                         autoComplete="off"
                         data-testid="document-detail-correct-note"
                     />

@@ -26,12 +26,19 @@ export function progressParts(document: DocumentListItem): ProgressPart[] {
     return parts;
 }
 
+export function statusVersionOf(document: DocumentListItem): number | null {
+    const shown = document.currentVersion ?? document.latest.version;
+    return document.latest.version !== shown ? document.latest.version : null;
+}
+
 export function useDocumentRow(document: DocumentListItem) {
     const toReview = needsReviewCount(document);
     return {
         href: `/documents/${encodeURIComponent(document.id)}`,
         subtitle: subtitleOf(document),
         versionLabel: `v${document.currentVersion ?? document.latest.version}`,
+        /** Set when the status belongs to a newer version than the one shown ("v2 · Failed" beside v1). */
+        statusVersion: statusVersionOf(document),
         toReview,
         actionLabel: toReview > 0 ? `Review ${toReview}` : "Open",
         progressParts: progressParts(document),

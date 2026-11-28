@@ -63,6 +63,17 @@ export function formatClock(isoDateTime: string): string {
     return new Date(isoDateTime).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
 }
 
+/** "20:16" today, "27 Nov 20:16" another day (the year too when it isn't this year). */
+export function formatWhen(isoDateTime: string, now: number = Date.now()): string {
+    const date = new Date(isoDateTime);
+    const today = new Date(now);
+    const clock = formatClock(isoDateTime);
+    if (date.toDateString() === today.toDateString()) return clock;
+    const day = `${date.getDate()} ${MONTHS[date.getMonth()]}`;
+    const year = date.getFullYear() === today.getFullYear() ? "" : ` ${date.getFullYear()}`;
+    return `${day}${year} ${clock}`;
+}
+
 export function formatBytes(bytes: number): string {
     if (bytes < 1024) return `${bytes} B`;
     if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;

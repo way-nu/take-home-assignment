@@ -12,7 +12,7 @@ import { useDocumentsScreen } from "./hooks";
 import styles from "./styles.module.css";
 
 export default function DocumentsList() {
-    const { list, documents, summary, upload } = useDocumentsScreen();
+    const { list, documents, summary, upload, loadErrorMessage } = useDocumentsScreen();
     const uploadButton = (
         <Button variant="primary" onClick={() => upload.setOpen(true)} data-testid="documents-list-upload">
             <Icon name="plus" />
@@ -59,7 +59,7 @@ export default function DocumentsList() {
                 ) : list.isError ? (
                     <ErrorState
                         title={COPY.loadErrorTitle}
-                        message={COPY.loadErrorMessage}
+                        message={loadErrorMessage}
                         onRetry={() => void list.refetch()}
                         testId="documents-list-error"
                     />

@@ -77,3 +77,9 @@
         opacity: 0.5;
     }
 }
+
+.slow {
+    margin-top: var(--space-2);
+    font-size: var(--font-size-sm);
+    color: var(--status-pending-text);
+}

@@ -10,6 +10,8 @@ export const COPY = {
         "Upload an invoice, lease or market report and its key values will be ready to review in a few seconds.",
     loadErrorTitle: "Couldn't load documents",
     loadErrorMessage: "Check your connection and try again.",
+    serviceUnavailableMessage: "The server is having trouble reaching its database. Try again in a moment.",
+    pageTitle: "Documents · Extract Review",
     loading: "Loading documents…",
     columns: { document: "Document", version: "Version", extraction: "Extraction", progress: "Review progress" },
     action: "Action",

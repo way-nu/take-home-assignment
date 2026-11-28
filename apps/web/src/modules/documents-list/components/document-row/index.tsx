@@ -22,7 +22,11 @@ export function DocumentRow({ document }: { document: DocumentListItem }) {
                 <span className={styles.version}>{row.versionLabel}</span>
             </td>
             <td className={styles.cell}>
-                <StatusBadge status={document.latest.status} testId="documents-list-row-status" />
+                <StatusBadge
+                    status={document.latest.status}
+                    version={row.statusVersion}
+                    testId="documents-list-row-status"
+                />
             </td>
             <td className={styles.cell} data-testid="documents-list-row-progress">
                 <ProgressBar progress={document.progress} />
@@ -30,7 +34,7 @@ export function DocumentRow({ document }: { document: DocumentListItem }) {
                     {row.progressParts.map((part, index) => (
                         <span key={part.text}>
                             {index > 0 ? " · " : null}
-                            <span className={styles[part.tone]}>{part.text}</span>
+                            <span className={`${styles.part} ${styles[part.tone]}`}>{part.text}</span>
                         </span>
                     ))}
                 </div>

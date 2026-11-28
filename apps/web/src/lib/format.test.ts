@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { formatBytes, formatDate, formatTimeAgo, formatValue, formatValueInline, groupThousands } from "./format";
+import {
+    formatBytes,
+    formatDate,
+    formatWhen,
+    formatTimeAgo,
+    formatValue,
+    formatValueInline,
+    groupThousands,
+} from "./format";
 
 describe("formatValue", () => {
     it("formats money from its decimal string, with the currency as a unit", () => {
@@ -36,5 +44,17 @@ describe("helpers", () => {
 
     it("formats sizes", () => {
         expect(formatBytes(1741)).toBe("1.7 KB");
+    });
+});
+
+describe("formatWhen", () => {
+    it("shows only the time today, and the date on other days", () => {
+        const now = new Date(2026, 10, 28, 18, 0).getTime();
+        const today = new Date(2026, 10, 28, 9, 5).toISOString();
+        const earlier = new Date(2026, 10, 27, 20, 16).toISOString();
+        const lastYear = new Date(2025, 0, 3, 8, 0).toISOString();
+        expect(formatWhen(today, now)).not.toMatch(/Nov/);
+        expect(formatWhen(earlier, now)).toMatch(/^27 Nov /);
+        expect(formatWhen(lastYear, now)).toMatch(/^3 Jan 2025 /);
     });
 });

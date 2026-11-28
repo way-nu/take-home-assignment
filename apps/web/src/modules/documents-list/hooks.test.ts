@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { documentsMock } from "@/mock-data/handlers/documents";
 import { setExtractionTime, setScenario } from "@/mock-data/control";
 import { pdfFile, useMockClock } from "@/mock-data/test-helpers";
-import { progressParts } from "./components/document-row/hooks";
+import { progressParts, statusVersionOf } from "./components/document-row/hooks";
 import { attentionOf, needsReviewCount, sortByAttention, subtitleOf, summarize } from "./hooks";
 
 afterEach(() => {
@@ -42,5 +42,19 @@ describe("documents list logic", () => {
         expect(subtitleOf(report)).toBe("Market report · extracted 12 min ago");
         expect(progressParts(report).map((p) => p.text)).toEqual(["5 pending", "1 gap"]);
         expect(progressParts(invoice).map((p) => p.text)).toEqual(["All 5 reviewed", "4 approved", "1 corrected"]);
+    });
+
+    it("labels the status with its version when a newer version failed beside the current one", async () => {
+        const later = useMockClock();
+        setScenario("extraction", "failed");
+        await documentsMock.uploadVersion("doc-invoice-001", pdfFile("invoice-001.v2.pdf"));
+        later(10_000);
+        const invoice = (await documentsMock.list()).find((d) => d.id === "doc-invoice-001");
+        if (!invoice) throw new Error("seed missing");
+        expect(invoice.currentVersion).toBe(1);
+        expect(invoice.latest.status).toBe("failed");
+        expect(statusVersionOf(invoice)).toBe(2);
+        const report = (await documentsMock.list()).find((d) => d.id === "doc-report-001");
+        expect(report && statusVersionOf(report)).toBeNull();
     });
 });

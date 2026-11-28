@@ -3,10 +3,12 @@
 import type { DocType, DocumentListItem } from "@app/contracts";
 import { DOC_TYPE_LABELS } from "@app/contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { isInProgress, pollWhileInProgress } from "@/hooks/use-poll-interval";
+import { useSingleFlight } from "@/hooks/use-single-flight";
 import { formatTimeAgo, plural } from "@/lib/format";
 import { api, errorCodeOf, queryKeys } from "@/services";
+import { COPY } from "./constants";
 
 export type Attention = "failed" | "review" | "in_progress" | "done";
 
@@ -78,12 +80,21 @@ export function useDocumentsScreen() {
     const list = useDocumentsList();
     const upload = useUploadDocument();
     const [uploadOpen, setUploadOpen] = useState(false);
+    const singleFlight = useSingleFlight();
     const documents = list.data ? sortByAttention(list.data) : [];
+
+    useEffect(() => {
+        window.document.title = COPY.pageTitle;
+    }, []);
 
     return {
         list,
         documents,
         summary: list.data ? summarize(list.data) : null,
+        loadErrorMessage:
+            list.error && errorCodeOf(list.error) === "service_unavailable"
+                ? COPY.serviceUnavailableMessage
+                : COPY.loadErrorMessage,
         upload: {
             open: uploadOpen,
             pending: upload.isPending,
@@ -93,7 +104,9 @@ export function useDocumentsScreen() {
                 if (!open) upload.reset();
             },
             submit: (input: { type: DocType; file: File }) =>
-                upload.mutate(input, { onSuccess: () => setUploadOpen(false) }),
+                singleFlight((done) =>
+                    upload.mutate(input, { onSuccess: () => setUploadOpen(false), onSettled: done }),
+                ),
         },
     };
 }

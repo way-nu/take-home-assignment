@@ -17,7 +17,7 @@ export function useEvidence(text: string, selected: ValueView | null) {
     const key = parts ? `${selected?.id}` : null;
 
     useEffect(() => {
-        if (key) markRef.current?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
+        if (key) markRef.current?.scrollIntoView?.({ block: "center", behavior: "smooth" });
     }, [key]);
 
     return { parts, markRef, caption: captionOf(selected) };

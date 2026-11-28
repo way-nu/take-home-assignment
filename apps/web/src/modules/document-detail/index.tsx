@@ -45,7 +45,13 @@ function DocumentDetailScreen() {
                 ) : document.isError || !view ? (
                     <ErrorState
                         title={detail.notFound ? COPY.notFoundTitle : COPY.loadErrorTitle}
-                        message={detail.notFound ? COPY.notFoundMessage : COPY.loadErrorMessage}
+                        message={
+                            detail.notFound
+                                ? COPY.notFoundMessage
+                                : detail.serviceUnavailable
+                                  ? COPY.serviceUnavailableMessage
+                                  : COPY.loadErrorMessage
+                        }
                         onRetry={detail.notFound ? undefined : () => void document.refetch()}
                         testId="document-detail-error"
                     />
@@ -86,6 +92,7 @@ function DocumentDetailScreen() {
                                         shownVersion={view.version}
                                         onRetry={detail.retry.run}
                                         retrying={detail.retry.pending}
+                                        onOpenNewer={detail.openNewer}
                                     />
                                 ))}
                             </div>

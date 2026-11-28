@@ -50,6 +50,8 @@
 }
 
 .progressText {
+    --progress-min-width: 180px;
+    min-width: var(--progress-min-width);
     margin-top: var(--space-2);
     font-size: var(--font-size-sm);
     color: var(--color-text-secondary);
@@ -73,4 +75,9 @@
 
 .plain {
     color: var(--color-text-secondary);
+}
+
+/* Wrap between parts, never inside one ("4 approved" stays on one line). */
+.part {
+    white-space: nowrap;
 }

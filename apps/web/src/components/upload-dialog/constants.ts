@@ -11,6 +11,10 @@ export const UPLOAD_ERROR_TEXT: Partial<Record<ErrorCode, ErrorText>> = {
     file_too_large: { title: "File is too large.", body: "PDFs can be up to 10 MB." },
     validation_failed: { title: "Something's missing.", body: "Pick a document type and a PDF, then try again." },
     document_not_found: { title: "This document no longer exists.", body: "Go back to the list and try again." },
+    service_unavailable: {
+        title: "The server is having trouble.",
+        body: "The server is having trouble reaching its database. Try again in a moment.",
+    },
 };
 
 export const FALLBACK_ERROR: ErrorText = {

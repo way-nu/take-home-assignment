@@ -8,6 +8,15 @@ export const TYPE_LABELS: Record<FieldType, string> = {
     percent: "Percent",
 };
 
+/** How the preview names each type in "Doesn't look like … yet". */
+export const TYPE_NOUNS: Record<FieldType, string> = {
+    string: "text",
+    date: "a date",
+    money: "an amount",
+    number: "a whole number above zero",
+    percent: "a percentage",
+};
+
 export const EXAMPLES: Record<FieldType, string> = {
     string: "Meridian Office Supplies LLC",
     date: "2025-11-13",

@@ -1,6 +1,6 @@
 "use client";
 
-import { type DocType, FIELD_DEFS, type ErrorCode } from "@app/contracts";
+import { type DocType, FIELD_DEFS, MAX_UPLOAD_BYTES, type ErrorCode } from "@app/contracts";
 import { useState } from "react";
 import { FALLBACK_ERROR, UPLOAD_ERROR_TEXT, type ErrorText } from "./constants";
 
@@ -19,6 +19,8 @@ export interface UploadFormState {
     setType: (type: DocType) => void;
     setFile: (file: File | null) => void;
     canSubmit: boolean;
+    /** Caught before uploading: a file over the limit never leaves the browser. */
+    clientError: ErrorCode | null;
     reset: () => void;
 }
 
@@ -26,12 +28,14 @@ export interface UploadFormState {
 export function useUploadForm(fixedType: DocType | undefined, pending: boolean): UploadFormState {
     const [type, setType] = useState<DocType | null>(fixedType ?? null);
     const [file, setFile] = useState<File | null>(null);
+    const clientError: ErrorCode | null = file && file.size > MAX_UPLOAD_BYTES ? "file_too_large" : null;
     return {
         type: fixedType ?? type,
         file,
         setType,
         setFile,
-        canSubmit: Boolean((fixedType ?? type) && file && !pending),
+        canSubmit: Boolean((fixedType ?? type) && file && !pending && !clientError),
+        clientError,
         reset: () => {
             setType(fixedType ?? null);
             setFile(null);

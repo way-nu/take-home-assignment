@@ -21,7 +21,7 @@ interface UploadDialogProps {
 
 export function UploadDialog({ open, onOpenChange, fixedType, pending, errorCode, onSubmit }: UploadDialogProps) {
     const form = useUploadForm(fixedType, pending);
-    const error = uploadErrorText(errorCode);
+    const error = uploadErrorText(form.clientError ?? errorCode);
     const isVersion = fixedType !== undefined;
 
     return (
@@ -39,7 +39,8 @@ export function UploadDialog({ open, onOpenChange, fixedType, pending, errorCode
                 className={styles.form}
                 onSubmit={(event) => {
                     event.preventDefault();
-                    if (form.type && form.file) onSubmit({ type: form.type, file: form.file });
+                    // Enter in the form submits even while the button is disabled.
+                    if (form.canSubmit && form.type && form.file) onSubmit({ type: form.type, file: form.file });
                 }}
             >
                 {isVersion ? null : (

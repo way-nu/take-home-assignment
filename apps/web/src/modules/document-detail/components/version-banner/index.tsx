@@ -13,9 +13,42 @@ interface VersionBannerProps {
     shownVersion: number;
     onRetry: () => void;
     retrying: boolean;
+    onOpenNewer: (version: number) => void;
 }
 
-export function VersionBanner({ banner, documentId, shownVersion, onRetry, retrying }: VersionBannerProps) {
+export function VersionBanner({
+    banner,
+    documentId,
+    shownVersion,
+    onRetry,
+    retrying,
+    onOpenNewer,
+}: VersionBannerProps) {
+    if (banner.kind === "newer-ready") {
+        return (
+            <div
+                className={`${styles.banner} ${styles.running}`}
+                role="status"
+                data-testid="document-detail-banner-ready"
+            >
+                <Icon name="check" size="xl" />
+                <div className={styles.grow}>
+                    <div className={styles.title}>v{banner.version} is ready</div>
+                    <div className={styles.body}>
+                        Your correction isn&apos;t saved yet. Open v{banner.version} to finish it there; what you typed
+                        comes with you.
+                    </div>
+                </div>
+                <Button
+                    variant="primary"
+                    onClick={() => onOpenNewer(banner.version)}
+                    data-testid="document-detail-open-newer"
+                >
+                    Open v{banner.version}
+                </Button>
+            </div>
+        );
+    }
     if (banner.kind === "newer-running") {
         return (
             <div
