@@ -10,5 +10,7 @@ allowBuilds:
     unrs-resolver: true
     # Optional native speed-up for msgpackr (BullMQ); the JS fallback is fine.
     msgpackr-extract: false
+    # Pulled in by @google/genai; its postinstall is a version check, not needed at runtime.
+    protobufjs: false
     skills: false
     tsdown: false

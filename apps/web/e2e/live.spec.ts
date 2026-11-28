@@ -26,16 +26,30 @@ test("the UI reaches the API through the /api rewrite", async ({ request }) => {
     expect(await response.json()).toEqual({ status: "ok" });
 });
 
-test("Brief §1 upload: accepted right away and listed while it waits for extraction", async ({ page }) => {
+test("Brief §1/§2 upload: accepted right away, extracted in the background with verbatim quotes", async ({ page }) => {
+    test.setTimeout(120_000); // real Gemini call
     const id = await uploadFromList(page, "lease", "lease-excerpt-001.pdf");
     const row = page.locator(`[data-testid="documents-list-row"][data-doc-id="${id}"]`);
-    await expect(row).toBeVisible();
     await expect(row.getByTestId("documents-list-row-title")).toHaveText("lease excerpt 001");
-    await expect(row.getByTestId("documents-list-row-status")).toHaveText(/Queued|Extracting|Extracted/);
+    // The list polls every 2 s; no reload needed.
+    await expect(row.getByTestId("documents-list-row-status")).toHaveText("Extracted", { timeout: 90_000 });
 
     await row.getByTestId("documents-list-row-title").click();
-    await expect(page).toHaveURL(new RegExp(`/documents/${id}$`));
-    await expect(page.getByTestId("document-detail-title")).toHaveText("lease excerpt 001");
+    await expect(page.getByTestId("document-detail-status")).toHaveText("Extracted");
+    const tenant = page.locator('[data-testid="document-detail-value"][data-field="tenant_name"]');
+    await expect(tenant).toContainText("Dana Okafor");
+    await tenant.getByTestId("document-detail-select").click();
+    await expect(page.getByTestId("document-detail-evidence-mark")).toContainText("Dana Okafor");
+});
+
+test("Brief §2 gaps: the seeded market report shows median household income as a gap with a reason", async ({
+    page,
+}) => {
+    await page.goto("/documents/doc-report-001");
+    const gaps = page.getByTestId("document-detail-section-gaps");
+    await expect(gaps).toContainText("Gaps · 1", { timeout: 60_000 });
+    await expect(gaps.locator('[data-field="median_household_income"]')).toBeVisible();
+    await expect(page.getByTestId("document-detail-gap-reason")).toContainText("Not in document.");
 });
 
 test("Brief §3 new version: a second upload while the first waits supersedes it", async ({ page }) => {
@@ -73,5 +87,5 @@ test("an unknown document shows not found", async ({ page }) => {
     await expect(page.getByTestId("document-detail-error")).toContainText("Document not found");
 });
 
-// Needs the worker (CP3) and the review endpoint (CP4).
+// Needs the review endpoint (CP4).
 test.fixme("full flow: upload → extract → review → v2 → carry-over", async () => {});

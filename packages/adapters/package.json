@@ -13,9 +13,12 @@
         "test": "vitest run"
     },
     "dependencies": {
+        "@app/contracts": "workspace:*",
         "@app/core": "workspace:*",
+        "@google/genai": "3.6.1",
         "bullmq": "6.7.10",
-        "ioredis": "6.1.0"
+        "ioredis": "6.1.0",
+        "unpdf": "2.2.3"
     },
     "devDependencies": {
         "@app/eslint-config": "workspace:*",

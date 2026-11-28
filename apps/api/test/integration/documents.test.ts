@@ -124,7 +124,7 @@ describe("new versions", () => {
 });
 
 describe("retry", () => {
-    it("requeues only a failed latest version, with a fresh attempt budget", async () => {
+    it("requeues only a failed latest version, keeping its attempt count (the fencing token only goes up)", async () => {
         const { id } = (await upload("lease", fixturePdf("lease-excerpt-001.pdf"))).body as { id: string };
 
         const early = await request(app).post(`/documents/${id}/retry`);
@@ -138,7 +138,7 @@ describe("retry", () => {
         const res = await request(app).post(`/documents/${id}/retry`);
         expect(res.status).toBe(202);
         const version = await db.documentVersion.findFirstOrThrow({ where: { documentId: id } });
-        expect(version).toMatchObject({ status: "queued", attempts: 0, error: null });
+        expect(version).toMatchObject({ status: "queued", attempts: 3, error: null });
         expect(queue.enqueued).toEqual([version.id]);
     });
 

@@ -12,7 +12,8 @@ Implementation details are in [LLD.md](./LLD.md).
 - UI: Next.js 16 (app router, client components) + TanStack Query + CSS Modules
 - DB: Postgres 17 + Prisma 7 (pinned, see below)
 - Queue: BullMQ on Redis 8
-- LLM: Gemini (flash), structured JSON output, temperature 0. Model name comes from `GEMINI_MODEL`
+- LLM: Gemini (`gemini-3.5-flash-lite` by default), structured JSON output, temperature 0. Model name comes from
+  `GEMINI_MODEL`
 - PDF parsing: unpdf
 - Monorepo: Turborepo + pnpm workspaces
 - Logging: pino. Tests: Vitest (+ Playwright for the UI)

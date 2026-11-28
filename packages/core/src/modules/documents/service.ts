@@ -223,7 +223,7 @@ export function createDocumentsService({ db, queue, logger }: DocumentsServiceDe
             return { id, version: created.version, status: "queued", supersededVersions: superseded };
         },
 
-        /** Only the latest version, and only when it failed. A second click while it's queued gets a 409. */
+        /** Only the latest version, and only when it failed. A second click while it's queued gets a 409. Attempts keep counting. */
         async retry(id: string, actor: Actor = SYSTEM_ACTOR): Promise<RetryResponse> {
             const versionId = await db.$transaction(async (tx) => {
                 if (!(await repo.lockDocument(tx, id))) throw documentNotFound(id);

@@ -1,4 +1,4 @@
 {
     "extends": "@app/tsconfig/node.json",
-    "include": ["src", "test"]
+    "include": ["src"]
 }

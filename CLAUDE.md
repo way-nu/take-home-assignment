@@ -91,7 +91,11 @@ small. Say why in the commit when adding a dependency.
   tsdown (`deps.alwaysBundle`), web through `transpilePackages`. Env vars a build reads must be in turbo's `env` list.
 - `create-next-app` refuses a non-empty folder: scaffold `apps/web` in a temp dir and move it in, keeping
   `apps/web/CLAUDE.md`.
-- Docker images build from the repo root with `turbo prune <app> --docker`, never from inside `apps/<app>`.
+- Docker images build from the repo root with `turbo prune <app> --docker`, never from inside `apps/<app>`. Every
+  `pnpm install` in the Dockerfile uses a BuildKit cache mount for the pnpm store, so packages download once.
+- pnpm 12 blocks install scripts. `pnpm-workspace.yaml > allowBuilds` lists each one explicitly: Prisma's are allowed
+  (it downloads the migration engine); `msgpackr-extract` (optional native speed-up) and `protobufjs` (version check)
+  are denied. A new dependency with a script fails `pnpm install` in Docker until it's added there.
 - Redis must run with `--maxmemory-policy noeviction` or BullMQ warns and can lose jobs.
 
 ## Hygiene

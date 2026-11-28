@@ -179,6 +179,8 @@ tests.
 - Vitest everywhere. `*.test.ts` beside the file for unit tests; `test/integration/` per app for the rest.
 - Unit: pure extraction logic (validate, normalise, diff, prompt) and services with fake repositories/ports. Use the
   fixtures' real parsed text and the expected values in `LLD.md`.
+- Fixtures for tests: `@app/core/testing` has the fixtures' parsed text, the correct model answers and
+  `correctAnswerFor` (a scripted model); `@app/adapters/fakes` has `FakeLlmClient` and `InMemoryJobQueue`.
 - Integration: supertest against a real local Postgres + Redis. Tests use their own database,
   `lomi-pdf-extractor-test`, on the compose postgres: a Vitest globalSetup calls `prepareTestDatabase()` from
   `@app/db/testing` (creates it if missing, runs `migrate deploy`), and `truncateAll(db)` runs between tests. Needs

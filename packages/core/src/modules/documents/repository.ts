@@ -160,11 +160,14 @@ export const documentsRepository = {
         return rows.map((r) => r.version).sort((a, b) => a - b);
     },
 
-    /** A failed version back to queued with a fresh attempt budget. */
+    /**
+     * A failed version back to queued. `attempts` is never reset: it's the fencing token and the attempt rows' number,
+     * so it only ever goes up (a reset would let a stale run's token match the new run's).
+     */
     requeue(tx: DbClient, versionId: string, actorId: string) {
         return tx.documentVersion.update({
             where: { id: versionId },
-            data: { status: "queued", attempts: 0, error: null, leaseUntil: null, updatedBy: actorId },
+            data: { status: "queued", error: null, leaseUntil: null, updatedBy: actorId },
             select: { id: true },
         });
     },

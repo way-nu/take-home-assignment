@@ -74,6 +74,31 @@ services:
             timeout: 3s
             retries: 10
 
+    # BullMQ consumer + reconciler (on boot and every 30 s). Needs GEMINI_API_KEY in the root .env; without it the
+    # worker exits at boot with a clear message and the rest of the stack still runs.
+    worker:
+        build:
+            context: .
+            target: worker
+            args:
+                APP: worker
+        environment:
+            NODE_ENV: production
+            LOG_LEVEL: info
+            DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-lomi-pdf-extractor}
+            REDIS_URL: redis://redis:6379
+            GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+            GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+            LEASE_SECONDS: ${LEASE_SECONDS:-120}
+            MAX_ATTEMPTS: ${MAX_ATTEMPTS:-3}
+            WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-2}
+        depends_on:
+            migrate:
+                condition: service_completed_successfully
+            redis:
+                condition: service_healthy
+        restart: unless-stopped
+
     web:
         build:
             context: .
