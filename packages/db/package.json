@@ -1,0 +1,37 @@
+{
+    "name": "@app/db",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "exports": {
+        ".": "./src/index.ts",
+        "./testing": "./src/testing.ts"
+    },
+    "scripts": {
+        "generate": "prisma generate",
+        "migrate:dev": "prisma migrate dev",
+        "migrate:deploy": "prisma migrate deploy",
+        "seed": "tsx src/seed.ts",
+        "studio": "prisma studio",
+        "lint": "eslint .",
+        "typecheck": "tsc",
+        "test": "vitest run"
+    },
+    "dependencies": {
+        "@prisma/adapter-pg": "7.10.1",
+        "@prisma/client": "7.10.1",
+        "pg": "8.23.1"
+    },
+    "devDependencies": {
+        "@app/eslint-config": "workspace:*",
+        "@app/tsconfig": "workspace:*",
+        "@types/node": "22.20.7",
+        "@types/pg": "8.23.1",
+        "dotenv": "18.0.10",
+        "eslint": "10.15.0",
+        "prisma": "7.10.1",
+        "tsx": "4.23.15",
+        "typescript": "6.0.3",
+        "vitest": "5.1.2"
+    }
+}

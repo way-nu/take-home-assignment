@@ -1,4 +1,5 @@
-import { type ApiErrorBody, ApiErrorBodySchema } from "@app/contracts";
+import { ApiErrorBodySchema, type ApiErrorBody } from "@app/contracts";
+import { isAppError } from "@app/core";
 import type { ErrorRequestHandler, RequestHandler } from "express";
 
 function send(res: Parameters<RequestHandler>[1], status: number, body: ApiErrorBody): void {
@@ -14,7 +15,13 @@ export const notFoundHandler: RequestHandler = (req, res) => {
     send(res, 404, { error: "route_not_found", detail: `No route for ${req.method} ${req.path}` });
 };
 
+/** The one place errors become responses. Known failures keep their code; anything else is a logged 500. */
 export const errorHandler: ErrorRequestHandler = (err: unknown, req, res, _next) => {
+    if (isAppError(err)) {
+        if (err.status >= 500) req.log.error({ err }, "app error");
+        send(res, err.status, { error: err.code, detail: err.detail });
+        return;
+    }
     if (isBodyParseError(err)) {
         send(res, 422, { error: "validation_failed", detail: "Request body is not valid JSON" });
         return;

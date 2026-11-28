@@ -1,0 +1,187 @@
+// Versions are immutable. Values belong to one version. Reviews are append-only. Nothing is hard-deleted.
+// No users table yet: every *_by column is the system user 00000000-0000-0000-0000-000000000000 (SYSTEM_USER_ID in
+// @app/contracts), with no foreign key. Partial unique indexes and the updated_at trigger are in the SQL migration.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum DocType {
+  invoice
+  lease
+  market_report
+
+  @@map("doc_type")
+}
+
+enum VersionStatus {
+  queued
+  extracting
+  extracted
+  failed
+  superseded
+
+  @@map("version_status")
+}
+
+enum FieldType {
+  string
+  date
+  money
+  number
+  percent
+
+  @@map("field_type")
+}
+
+enum ChangeStatus {
+  new
+  unchanged
+  changed
+
+  @@map("change_status")
+}
+
+enum ReviewAction {
+  approve
+  correct
+
+  @@map("review_action")
+}
+
+enum AttemptOutcome {
+  succeeded
+  failed
+  discarded_superseded
+  discarded_stale
+
+  @@map("attempt_outcome")
+}
+
+model Document {
+  id               String            @id // manifest id for seeds (doc-invoice-001), uuid otherwise
+  type             DocType
+  title            String?
+  currentVersionId String?           @unique @map("current_version_id") @db.Uuid
+  versions         DocumentVersion[]
+
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  createdBy String    @default("00000000-0000-0000-0000-000000000000") @map("created_by") @db.Uuid
+  updatedAt DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+  updatedBy String    @default("00000000-0000-0000-0000-000000000000") @map("updated_by") @db.Uuid
+  deletedAt DateTime? @map("deleted_at") @db.Timestamptz
+  deletedBy String?   @map("deleted_by") @db.Uuid
+
+  @@map("document")
+}
+
+model DocumentVersion {
+  id          String              @id @default(uuid()) @db.Uuid
+  documentId  String              @map("document_id")
+  version     Int
+  fileName    String              @map("file_name")
+  pdf         Bytes
+  sha256      String
+  parsedText  String?             @map("parsed_text") // set once; every evidence check uses this exact text
+  status      VersionStatus       @default(queued)
+  attempts    Int                 @default(0)
+  leaseUntil  DateTime?           @map("lease_until") @db.Timestamptz
+  error       String?
+  extractedAt DateTime?           @map("extracted_at") @db.Timestamptz
+  document    Document            @relation(fields: [documentId], references: [id])
+  values      ExtractedValue[]
+  runs        ExtractionAttempt[]
+
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  createdBy String    @default("00000000-0000-0000-0000-000000000000") @map("created_by") @db.Uuid
+  updatedAt DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+  updatedBy String    @default("00000000-0000-0000-0000-000000000000") @map("updated_by") @db.Uuid
+  deletedAt DateTime? @map("deleted_at") @db.Timestamptz
+  deletedBy String?   @map("deleted_by") @db.Uuid
+
+  @@index([status, leaseUntil]) // reconciler
+  @@index([documentId])
+  @@map("document_version")
+  // unique (document_id, version) WHERE deleted_at IS NULL: partial index in the SQL migration
+}
+
+model ExtractionAttempt {
+  id           String          @id @default(uuid()) @db.Uuid
+  versionId    String          @map("version_id") @db.Uuid
+  attempt      Int
+  model        String
+  prompt       Json
+  rawResponse  Json?           @map("raw_response")
+  inputTokens  Int?            @map("input_tokens")
+  outputTokens Int?            @map("output_tokens")
+  outcome      AttemptOutcome?
+  error        String?
+  startedAt    DateTime        @default(now()) @map("started_at") @db.Timestamptz
+  finishedAt   DateTime?       @map("finished_at") @db.Timestamptz
+  version      DocumentVersion @relation(fields: [versionId], references: [id])
+
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  createdBy String    @default("00000000-0000-0000-0000-000000000000") @map("created_by") @db.Uuid
+  updatedAt DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+  updatedBy String    @default("00000000-0000-0000-0000-000000000000") @map("updated_by") @db.Uuid
+  deletedAt DateTime? @map("deleted_at") @db.Timestamptz
+  deletedBy String?   @map("deleted_by") @db.Uuid
+
+  @@unique([versionId, attempt])
+  @@map("extraction_attempt")
+}
+
+model ExtractedValue {
+  id              String           @id @default(uuid()) @db.Uuid
+  versionId       String           @map("version_id") @db.Uuid
+  field           String
+  fieldType       FieldType        @map("field_type")
+  value           Json? // null = gap
+  evidence        String? // the quote as the model returned it
+  evidenceStart   Int?             @map("evidence_start") // offsets into this version's parsed_text
+  evidenceEnd     Int?             @map("evidence_end")
+  gapCode         String?          @map("gap_code")
+  gapReason       String?          @map("gap_reason")
+  changeStatus    ChangeStatus     @map("change_status")
+  previousValueId String?          @map("previous_value_id") @db.Uuid
+  version         DocumentVersion  @relation(fields: [versionId], references: [id])
+  previous        ExtractedValue?  @relation("Prev", fields: [previousValueId], references: [id])
+  next            ExtractedValue[] @relation("Prev")
+  reviews         Review[]
+
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  createdBy String    @default("00000000-0000-0000-0000-000000000000") @map("created_by") @db.Uuid
+  updatedAt DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+  updatedBy String    @default("00000000-0000-0000-0000-000000000000") @map("updated_by") @db.Uuid
+  deletedAt DateTime? @map("deleted_at") @db.Timestamptz
+  deletedBy String?   @map("deleted_by") @db.Uuid
+
+  @@index([versionId])
+  @@map("extracted_value")
+  // unique (version_id, field) WHERE deleted_at IS NULL: partial index in the SQL migration, stops duplicate values
+}
+
+model Review {
+  id                  String         @id @default(uuid()) @db.Uuid
+  valueId             String         @map("value_id") @db.Uuid
+  action              ReviewAction
+  correctedValue      Json?          @map("corrected_value")
+  note                String?
+  carriedFromReviewId String?        @map("carried_from_review_id") @db.Uuid
+  value               ExtractedValue @relation(fields: [valueId], references: [id])
+
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  createdBy String    @default("00000000-0000-0000-0000-000000000000") @map("created_by") @db.Uuid
+  updatedAt DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+  updatedBy String    @default("00000000-0000-0000-0000-000000000000") @map("updated_by") @db.Uuid
+  deletedAt DateTime? @map("deleted_at") @db.Timestamptz
+  deletedBy String?   @map("deleted_by") @db.Uuid
+
+  @@index([valueId, createdAt])
+  @@map("review")
+}

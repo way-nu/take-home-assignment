@@ -35,6 +35,20 @@ services:
             timeout: 3s
             retries: 10
 
+    # Applies migrations and seeds v1 of each fixture, then exits. api waits for it to succeed.
+    migrate:
+        build:
+            context: .
+            target: migrate
+            args:
+                APP: "@app/db"
+        environment:
+            DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-lomi-pdf-extractor}
+        depends_on:
+            postgres:
+                condition: service_healthy
+        restart: "no"
+
     api:
         build:
             context: .
@@ -50,8 +64,8 @@ services:
         ports:
             - "${API_PORT:-4000}:4000"
         depends_on:
-            postgres:
-                condition: service_healthy
+            migrate:
+                condition: service_completed_successfully
             redis:
                 condition: service_healthy
         healthcheck:

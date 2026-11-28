@@ -256,7 +256,7 @@ an ExtractionAttempt row with the prompt, raw response, tokens and outcome.
 ## API
 
 Express 5, zod on every input (schemas from `@app/contracts`, shared with the UI). Errors look like
-`{"error": "<snake_case_code>", "detail": "<human text>"}` and come from `AppError(code, status, detail)` through one
+`{"error": "<snake_case_code>", "detail": "<human text>"}` and come from `AppError(code, detail)` (status from the contract's `ERROR_STATUS`) through one
 error handler.
 
 | endpoint                       | request                                                      | response                                                            | errors                                                                          |
@@ -666,5 +666,6 @@ so none of this needs a key.
 | 12 | fake LLM throws -> failed with error, retry -> extracted                          | integration |
 | 13 | new version while the old one is extracting -> old superseded, its commit dropped | integration |
 
-Integration tests use a separate compose file (postgres + redis on other ports) or Testcontainers. Migrate once,
-truncate between tests. `test` is wired in turbo.json so `pnpm turbo test` runs everything.
+Integration tests use their own database (`lomi-pdf-extractor-test`) on the compose postgres, created and migrated
+once by `prepareTestDatabase()` from `@app/db/testing`, and truncated between tests. No second compose file or
+Testcontainers: one postgres, two databases. `test` is wired in turbo.json so `pnpm turbo test` runs everything.

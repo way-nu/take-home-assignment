@@ -19,11 +19,11 @@ function shutdown(signal: NodeJS.Signals): void {
         process.exit(1);
     }, SHUTDOWN_TIMEOUT_MS).unref();
     server.close((err) => {
-        if (err) {
-            logger.error({ err }, "error while closing server");
-            process.exit(1);
-        }
-        process.exit(0);
+        if (err) logger.error({ err }, "error while closing server");
+        container
+            .close()
+            .catch((closeErr: unknown) => logger.error({ err: closeErr }, "error while closing connections"))
+            .finally(() => process.exit(err ? 1 : 0));
     });
 }
 

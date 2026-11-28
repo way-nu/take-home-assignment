@@ -2,19 +2,29 @@
     "$schema": "https://turborepo.com/schema.json",
     "ui": "stream",
     "tasks": {
+        "generate": {
+            "inputs": ["prisma/schema.prisma"],
+            "outputs": ["src/generated/**"]
+        },
         "build": {
-            "dependsOn": ["^build"],
+            "dependsOn": ["^build", "^generate", "generate"],
             "env": ["API_URL", "NEXT_PUBLIC_MOCK_API"],
             "inputs": ["$TURBO_DEFAULT$", "!**/*.test.ts", "!test/**", "!.env*"],
             "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
         },
         "dev": {
             "cache": false,
-            "persistent": true
+            "persistent": true,
+            "dependsOn": ["^generate", "generate"]
         },
-        "lint": {},
-        "typecheck": {},
+        "lint": {
+            "dependsOn": ["^generate", "generate"]
+        },
+        "typecheck": {
+            "dependsOn": ["^generate", "generate"]
+        },
         "test": {
+            "dependsOn": ["^generate", "generate"],
             "outputs": []
         },
         "e2e": {

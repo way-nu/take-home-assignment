@@ -21,6 +21,17 @@ RUN pnpm install --frozen-lockfile
 COPY --from=pruner /repo/out/full/ .
 RUN turbo run build --filter=${APP}
 
+# ---- migrate: prisma migrate deploy, then the idempotent seed, then exit (compose: build arg APP=@app/db) ----
+FROM base AS migrate
+# Prisma's schema engine needs OpenSSL on Alpine.
+RUN apk add --no-cache openssl
+COPY --from=pruner /repo/out/json/ .
+RUN pnpm install --frozen-lockfile
+COPY --from=pruner /repo/out/full/ .
+COPY --from=pruner /repo/fixtures ./fixtures
+RUN pnpm --filter @app/db generate
+CMD ["sh", "-c", "pnpm --filter @app/db migrate:deploy && pnpm --filter @app/db seed"]
+
 # ---- api ----
 FROM base AS api-deps
 COPY --from=pruner /repo/out/json/ .
