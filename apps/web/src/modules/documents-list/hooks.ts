@@ -3,7 +3,7 @@
 import type { DocType, DocumentListItem } from "@app/contracts";
 import { DOC_TYPE_LABELS } from "@app/contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { isInProgress, pollWhileInProgress } from "@/hooks/use-poll-interval";
 import { useSingleFlight } from "@/hooks/use-single-flight";
 import { formatTimeAgo, plural } from "@/lib/format";
@@ -82,10 +82,6 @@ export function useDocumentsScreen() {
     const [uploadOpen, setUploadOpen] = useState(false);
     const singleFlight = useSingleFlight();
     const documents = list.data ? sortByAttention(list.data) : [];
-
-    useEffect(() => {
-        window.document.title = COPY.pageTitle;
-    }, []);
 
     return {
         list,

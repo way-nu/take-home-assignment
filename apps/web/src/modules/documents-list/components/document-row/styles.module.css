@@ -50,8 +50,6 @@
 }
 
 .progressText {
-    --progress-min-width: 180px;
-    min-width: var(--progress-min-width);
     margin-top: var(--space-2);
     font-size: var(--font-size-sm);
     color: var(--color-text-secondary);
