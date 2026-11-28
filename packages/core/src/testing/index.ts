@@ -6,3 +6,4 @@ export {
     parsedText,
     type ScriptedField,
 } from "./fixtures";
+export { corruptPdf, encryptedPdf } from "./broken-pdfs";

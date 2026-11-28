@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { parsedText } from "@app/core/testing";
+import { ExtractionFailure } from "@app/core";
+import { corruptPdf, encryptedPdf, parsedText } from "@app/core/testing";
 import { describe, expect, it } from "vitest";
 import { createUnpdfParser } from "../src/unpdf/pdf-parser";
 
@@ -13,5 +14,16 @@ describe("unpdf parser", () => {
         for (const file of FILES) {
             expect(await parser.extractText(readFileSync(path.join(FIXTURES, file))), file).toBe(parsedText(file));
         }
+    });
+
+    it.each([
+        ["encrypted_pdf", encryptedPdf()],
+        ["unreadable_pdf", corruptPdf()],
+    ])("fails a PDF it can't open as %s", async (code, bytes) => {
+        const error: unknown = await createUnpdfParser()
+            .extractText(bytes)
+            .catch((err: unknown) => err);
+        expect(error).toBeInstanceOf(ExtractionFailure);
+        expect((error as ExtractionFailure).code).toBe(code);
     });
 });

@@ -1,5 +1,5 @@
 import { createReviewsService, ExtractionFailure } from "@app/core";
-import { correctAnswerFor } from "@app/core/testing";
+import { corruptPdf, correctAnswerFor, encryptedPdf } from "@app/core/testing";
 import { truncateAll } from "@app/db/testing";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { createReconciler } from "@/reconciler";
@@ -151,6 +151,16 @@ describe("failure is a state", () => {
         expect((await blank.documents.get(id)).error).toBe("no_text: No extractable text (scanned PDF?)");
         expect(blank.llm.requests).toHaveLength(0);
         await blank.close();
+    });
+
+    it.each([
+        ["encrypted_pdf", "secret.pdf", encryptedPdf(), "encrypted_pdf: The PDF is password-protected"],
+        ["unreadable_pdf", "broken.pdf", corruptPdf(), "unreadable_pdf: The file starts like a PDF but can't be read"],
+    ])("fails a PDF the parser can't open as %s, without calling the model", async (_code, fileName, bytes, error) => {
+        const { id } = await documents.upload({ type: "invoice", fileName, bytes });
+        expect(await extraction.process(await versionId(id, 1))).toBe("failed");
+        expect((await documents.get(id)).error).toBe(error);
+        expect(llm.requests).toHaveLength(0);
     });
 });
 
