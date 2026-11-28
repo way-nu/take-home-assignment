@@ -262,14 +262,15 @@ error handler.
 | endpoint                       | request                                                      | response                                                            | errors                                                                          |
 |--------------------------------|--------------------------------------------------------------|---------------------------------------------------------------------|---------------------------------------------------------------------------------|
 | `POST /documents`              | multipart: type, file (pdf, max 10MB), title?                | `202 {id, version: 1, status: "queued"}`                            | 422 validation_failed, 413 file_too_large, 415 not_a_pdf (checks `%PDF-` bytes) |
-| `POST /documents/:id/versions` | multipart: file                                              | `202 {id, version, status: "queued", supersededVersions}`           | 404 document_not_found, 415, 413                                                |
+| `POST /documents/:id/versions` | multipart: file                                              | `202 {id, version, status: "queued", supersededVersions}`           | 404 document_not_found (checked before the file is read), 415, 413              |
 | `GET /documents/:id`           | `?version=N`, defaults to current                            | doc view, see below                                                 | 404                                                                             |
 | `POST /values/:id/review`      | `{action: "approve"}` or `{action: "correct", value, note?}` | `201 {review, reviewState}`                                         | 404 value_not_found, 422 invalid_correction, 409 version_not_current            |
 | `GET /documents/:id/progress`  |                                                              | `{version, pending, approved, corrected, carriedOver, gaps, total}` | 404                                                                             |
 | `GET /documents`               |                                                              | `[{id, type, title, currentVersion, status, progress}]`             |                                                                                 |
 | `POST /documents/:id/retry`    |                                                              | `202 {status: "queued"}`                                            | 409 not_retryable                                                               |
 | `GET /documents/:id/versions`  |                                                              | `[{version, status, createdAt, extractedAt, error}]`                | 404                                                                             |
-| `GET /health`                  |                                                              | `200 {status: "ok"}` (liveness only; no db/redis check yet)         |                                                                                 |
+| `GET /health`                  |                                                              | `200 {status: "ok"}` (liveness: touches nothing)                    |                                                                                 |
+| `GET /health/ready`            |                                                              | `200 {status: "ok", checks: {postgres: "ok", redis: "ok"}}`         | `503` with the same shape, `status: "unavailable"` and which one is `"down"`    |
 
 Doc view (the full shapes are the zod schemas in `packages/contracts/src/documents.ts` and `values.ts`). Besides the
 fields below it carries `latest` (the newest non-superseded version's summary, for the "v3 extracting…" and "v3 failed"
@@ -312,7 +313,12 @@ Error codes (they live in `contracts/errors.ts` and the UI maps each one to frie
 - `document_not_found` 404, `value_not_found` 404, `route_not_found` 404 (no such endpoint)
 - a body that isn't valid JSON is `validation_failed` 422
 - `version_not_current` 409, `not_retryable` 409
+- `service_unavailable` 503: Postgres unreachable (Prisma P1001 / P1002 / P1017 / P2024)
 - `internal_error` 500, generic detail, the real error only goes to the log
+
+Ids: a `:id` that can't name a row (a document id outside `[A-Za-z0-9_-]{1,100}`, a value id that isn't a uuid) is a 404
+from the params schema, before any query. File names are decoded as UTF-8. Corrected values are capped at 500
+characters, like notes.
 
 A gap looks like `"value": null, "gap": {"code": "NOT_IN_DOCUMENT", "reason": "..."}`.
 
@@ -411,6 +417,10 @@ not env.
 
 Adding a job with an existing jobId does nothing, so the sweep can run as often as needed. BullMQ is set to
 `removeOnComplete: true` and `attempts: 1`, retry counting is postgres' job.
+
+Failure codes on the version's `error` (`<code>: <detail>`): `no_text`, `unreadable_pdf` (pdf.js
+`InvalidPDFException`), `encrypted_pdf` (`PasswordException`), `llm_error`, `llm_timeout`, `llm_bad_output`,
+`internal_error`. The first three come from the file, so the UI suggests uploading a new version rather than retrying.
 
 If something throws inside the job: catch it, set the version to failed with the error (
 `WHERE id = $v AND attempts = $token`), close the attempt row. Don't rethrow to BullMQ. Retries come from the retry
@@ -515,7 +525,7 @@ from contracts instead of keeping its own copy.
   if there's a `$` in the evidence
 - percent: `4.2`, `4.2%` -> `"4.2"`
 - date: ISO, `March 1, 2025`, `1 Mar 2025` -> `"2025-03-01"`
-- number: `24`, `twenty-four (24)` -> `24`
+- number: `24`, `twenty-four (24)` -> `24`; only whole numbers above zero (`24.5` and `0` fail)
 - string: trimmed
 
 ## Gaps

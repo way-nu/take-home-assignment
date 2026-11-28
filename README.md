@@ -38,19 +38,24 @@ corepack enable && pnpm install
 docker compose up -d postgres redis
 pnpm --filter @app/db migrate:deploy && pnpm --filter @app/db seed
 pnpm dev                                         # api :4000, worker, web :3000 (hot reload)
-NEXT_PUBLIC_MOCK_API=true pnpm --filter web dev  # the UI alone, on in-browser mock data
+NEXT_PUBLIC_MOCK_API=true pnpm --filter web dev --port 3100  # the UI alone, on mock data (3100: compose's web owns 3000)
 ```
 
-`pnpm dev` reads `apps/*/.env` (copy each `.env.example`; the worker's needs the Gemini key).
+The api and worker read `apps/api/.env` and `apps/worker/.env`; the web reads `apps/web/.env.local`. Copy each
+`.env.example` to that name. Only the worker's needs a value you have to supply (the Gemini key); everything else has a
+default.
 
 ### Tests
 
 ```sh
-pnpm turbo lint typecheck test           # needs postgres + redis from compose
+pnpm turbo lint typecheck test           # needs postgres (5433) + redis from compose
 pnpm --filter web e2e --project=mock     # Playwright, every UI state on mock data
 pnpm --filter web e2e --project=live     # Playwright against `docker compose up` (calls Gemini)
 ./scripts/resilience-checks.sh           # the brief's failure behaviours against the running stack
 ```
+
+The db, api and worker tests run `prisma migrate deploy` on their own test database in a global setup. Prisma downloads
+its migration engine on first run, so run the tests once while online (it's cached after that).
 
 What's tested is what's most likely to break: evidence validation against the fixtures' real parsed text (paraphrased
 quotes, a real quote with the wrong number, the subtotal mistaken for the total, a quote split across lines), carry-over
@@ -144,6 +149,12 @@ the fencing check and the unique index each stop it.
 | Evidence check | Quote must appear verbatim (NFKC + whitespace-normalised) in that version's text **and** contain the value | The second check catches real quotes with the wrong number (4.9% vs 4.2%, subtotal vs total) |
 | LLM | Gemini `gemini-3.5-flash-lite`, temperature 0, JSON Schema output, every field required | `gemini-3.8-flash` kept answering 503 "high demand"; Flash-Lite is Google's pick for extraction |
 | Retry and attempts | Retry never resets `attempts` | It's the fencing token; a reset would let a stale run's token match the new run's |
+| Health | `/health` is liveness, `/health/ready` checks Postgres + Redis (503 when either is down); compose uses `ready` | A stack that reports healthy while every request fails hides the outage |
+| Database down | 503 `service_unavailable`, not 500 | The UI can say "the server is having trouble" and the client knows retrying is sensible |
+| Unreadable PDFs | `no_text`, `unreadable_pdf`, `encrypted_pdf` are their own failure codes; the UI suggests a new version and keeps Retry secondary | Retrying the same bytes gives the same result |
+| Malformed ids | 404 (`document_not_found` / `value_not_found`), checked by the params schema before any SQL | An id that can't exist is "not found"; a NUL byte or non-uuid used to reach Postgres and come back as 500 |
+| `term_months` and other `number` fields | Whole numbers above zero only | They are counts; `24.5` or `0` months is a typo, not a value |
+| Negative amounts | Rejected | Every document type here is a bill, a lease or a report; credit notes would be a new document type |
 
 ## What I cut, and what's next
 
@@ -156,6 +167,9 @@ the fencing check and the unique index each stop it.
 - **No undo for a review**: correcting again is the way back (reviews are append-only).
 - **Upload dedupe**: sha256 is stored but an identical re-upload still creates a version.
 - Playwright's live specs leave their uploads in the dev database (there's no delete endpoint).
+- **Duplicate reviews**: the UI ignores a second click while a review is saving, but the API has no idempotency key,
+  so two identical concurrent `POST /values/:id/review` calls write two rows. Harmless (append-only, the latest wins);
+  an `Idempotency-Key` header is the fix if a client ever retries on its own.
 - **Image size**: api/worker images are ~700 MB. The apps are bundled (~94 kB each), but pnpm auto-installs
   `@prisma/client`'s optional peer, the Prisma CLI (with Studio and an embedded Postgres), into the production install.
   Next step: exclude it there, which should bring both under 300 MB.
