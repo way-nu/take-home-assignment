@@ -12,7 +12,7 @@ Status: ✅ done · 🔄 in progress · ⏳ next
 | CP2 | Documents API + upload             | ✅     |
 | CP3 | Extraction worker                  | ✅     |
 | CP4 | Review + carry-over, full UI on API | ✅     |
-| CP5 | Resilience checks + README         | ⏳ next |
+| CP5 | Resilience checks + README         | ✅     |
 
 ---
 

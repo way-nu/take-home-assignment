@@ -12,10 +12,6 @@
         "test": "vitest run"
     },
     "dependencies": {
-        "@app/adapters": "workspace:*",
-        "@app/contracts": "workspace:*",
-        "@app/core": "workspace:*",
-        "@app/db": "workspace:*",
         "@prisma/adapter-pg": "7.10.1",
         "@prisma/client": "7.10.1",
         "bullmq": "6.7.10",
@@ -29,6 +25,10 @@
         "zod": "4.6.7"
     },
     "devDependencies": {
+        "@app/adapters": "workspace:*",
+        "@app/contracts": "workspace:*",
+        "@app/core": "workspace:*",
+        "@app/db": "workspace:*",
         "@app/eslint-config": "workspace:*",
         "@app/tsconfig": "workspace:*",
         "@types/express": "5.0.6",

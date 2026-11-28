@@ -2,7 +2,8 @@
 
 PDF extraction + human review. Upload a PDF, Gemini pulls out fields with a verbatim quote as evidence, a reviewer
 approves or corrects each value, and a new version of a doc carries reviews over when the evidence didn't change.
-The brief is `README.md`. Design notes are `HLD.md` and `LLD.md`; read the relevant part before changing behaviour.
+The brief is `BRIEF.md`; `README.md` is the onboarding doc. Design notes are `HLD.md` and `LLD.md`; read the relevant
+part before changing behaviour.
 
 pnpm + Turborepo monorepo · TypeScript strict everywhere · Node 22.
 

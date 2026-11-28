@@ -36,6 +36,8 @@ RUN pnpm --filter @app/db generate
 CMD ["sh", "-c", "pnpm --filter @app/db migrate:deploy && pnpm --filter @app/db seed"]
 
 # ---- api ----
+# The apps bundle the @app/* workspace packages (tsdown), so those are devDependencies: the production install below
+# brings only the real runtime externals (express, bullmq, prisma, pg, ...), not e.g. the Gemini SDK into the api.
 FROM base AS api-deps
 COPY --from=pruner /repo/out/json/ .
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm-store --mount=type=cache,id=prisma-engines,target=/root/.cache/prisma pnpm install --frozen-lockfile --store-dir /pnpm-store --prod --filter api

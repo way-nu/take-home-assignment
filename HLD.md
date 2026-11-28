@@ -59,7 +59,8 @@ postgres says isn't done yet.
 ```
 repo/
   CLAUDE.md               repo-wide agent rules, imports the two below
-  README.md
+  README.md               onboarding: run it, layout, schema, decisions
+  BRIEF.md                the assignment
   fixtures/               as provided, read by the seed
   apps/
     api/                  express: routes, validation, error mapping. Thin. (CLAUDE.md: backend rules)
