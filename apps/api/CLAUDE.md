@@ -26,7 +26,7 @@ packages/core/src/
 │   ├── extraction/         claim, parse, prompt, validate, fenced commit, reconcile
 │   │   ├── service.ts
 │   │   ├── repository.ts
-│   │   ├── ports.ts        LlmClient, PdfParser, Clock
+│   │   ├── ports.ts        LlmClient, PdfParser (leases use the database clock, so no Clock port)
 │   │   ├── prompt.ts       system prompt + response schema (pure)
 │   │   ├── validate.ts     evidence + value checks -> value or gap (pure)
 │   │   ├── (normalisers)   live in @app/contracts (normalise.ts) so the UI can preview corrections
@@ -38,11 +38,12 @@ packages/core/src/
     ├── db.ts               DbClient type (client or transaction), withTx helper
     └── actor.ts            SYSTEM_USER_ID re-export, Actor type
 
-packages/adapters/src/
-├── gemini/llm-client.ts    LlmClient on @google/genai (structured output, temperature 0, timeout)
-├── unpdf/pdf-parser.ts     PdfParser on unpdf
-├── bullmq/job-queue.ts     JobQueue producer (jobId = versionId)
-└── fakes/                  FakeLlmClient (scripted responses), InMemoryJobQueue, FixedClock. Tests only.
+packages/adapters/src/      one entry point per integration, so each app bundles only what it uses
+├── gemini/                 @app/adapters/gemini: LlmClient on @google/genai (JSON Schema output, temperature 0, 60 s)
+├── unpdf/                  @app/adapters/unpdf: PdfParser on unpdf
+├── bullmq/                 @app/adapters/bullmq: JobQueue producer (jobId = versionId) + queue name
+└── fakes/                  @app/adapters/fakes: FakeLlmClient (scripted responses), InMemoryJobQueue. Tests only.
+                            The api imports only bullmq: it can't reach the LLM or the PDF parser even by accident.
 
 packages/db/
 ├── prisma/schema.prisma    snake_case via @map / @@map, audit columns on every model

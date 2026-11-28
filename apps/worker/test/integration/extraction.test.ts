@@ -1,4 +1,4 @@
-import { ExtractionFailure } from "@app/core";
+import { createReviewsService, ExtractionFailure } from "@app/core";
 import { correctAnswerFor } from "@app/core/testing";
 import { truncateAll } from "@app/db/testing";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
@@ -98,6 +98,28 @@ describe("extracting a version", () => {
         // v1 is untouched and still readable.
         const v1 = await documents.get(id, 1);
         expect(v1.progress).toMatchObject({ approved: 4, corrected: 1 });
+    });
+});
+
+describe("reviews made while a newer version is extracting", () => {
+    it("are carried over when that version commits", async () => {
+        const reviews = createReviewsService({ db });
+        const { id } = await uploadAndExtract("invoice", "invoice-001.pdf");
+        await documents.uploadVersion(id, fixture("invoice-001.v2.pdf"));
+
+        // v2 is queued; the reviewer is still on v1 (the "v2 extracting…" banner) and corrects the vendor.
+        const vendor = (await documents.get(id)).values.find((v) => v.field === "vendor_name");
+        if (!vendor) throw new Error("vendor_name missing");
+        await reviews.review(vendor.id, { action: "correct", value: "Meridian Office Supplies LLC" });
+
+        expect(await extraction.process(await versionId(id, 2))).toBe("extracted");
+        const v2vendor = (await documents.get(id)).values.find((v) => v.field === "vendor_name");
+        expect(v2vendor).toMatchObject({ reviewState: "carried_over", effectiveValue: "Meridian Office Supplies LLC" });
+
+        // Now v2 is current: v1 is read-only.
+        await expect(reviews.review(vendor.id, { action: "approve" })).rejects.toMatchObject({
+            code: "version_not_current",
+        });
     });
 });
 

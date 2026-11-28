@@ -297,6 +297,14 @@ same `latest` and the current version's `progress`.
 }
 ```
 
+Reviews (`core/modules/reviews`):
+
+- A correction goes through the field type's normaliser (shared with LLM output). Money without a currency keeps the
+  extracted value's currency ("1,990" on a EUR value -> `{amount: "1990.00", currency: "EUR"}`), else USD.
+- A note is kept only on corrections. Reviews are append-only; the latest wins, earlier ones stay as history.
+- The "is this the current version" check runs under the document row lock, the same lock the worker's commit takes:
+  a review that lands before a newer version commits is carried over to it, one that lands after gets 409.
+
 Error codes (they live in `contracts/errors.ts` and the UI maps each one to friendly text):
 
 - `validation_failed` 422, `invalid_correction` 422

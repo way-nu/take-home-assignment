@@ -1,5 +1,11 @@
-import { createBullmqJobQueue } from "@app/adapters";
-import { createDocumentsService, type DocumentsService, type JobQueue } from "@app/core";
+import { createBullmqJobQueue } from "@app/adapters/bullmq";
+import {
+    createDocumentsService,
+    createReviewsService,
+    type DocumentsService,
+    type JobQueue,
+    type ReviewsService,
+} from "@app/core";
 import { createDb, type Db } from "@app/db";
 import type { Logger } from "pino";
 import type { Config } from "@/config";
@@ -11,6 +17,7 @@ export interface Container {
     logger: Logger;
     db: Db;
     documents: DocumentsService;
+    reviews: ReviewsService;
     /** Releases connections on shutdown. */
     close(): Promise<void>;
 }
@@ -30,6 +37,7 @@ export function createContainer(config: Config, overrides: ContainerOverrides = 
         logger,
         db,
         documents: createDocumentsService({ db, queue, logger }),
+        reviews: createReviewsService({ db }),
         close: async () => {
             await queue.close();
             await db.$disconnect();

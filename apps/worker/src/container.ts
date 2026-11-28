@@ -1,4 +1,6 @@
-import { createBullmqJobQueue, createGeminiLlmClient, createUnpdfParser } from "@app/adapters";
+import { createBullmqJobQueue } from "@app/adapters/bullmq";
+import { createGeminiLlmClient } from "@app/adapters/gemini";
+import { createUnpdfParser } from "@app/adapters/unpdf";
 import {
     createExtractionService,
     type ExtractionService,

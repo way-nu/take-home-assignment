@@ -6,6 +6,7 @@ import type { Container } from "@/container";
 import { errorHandler, notFoundHandler } from "@/middleware/error-handler";
 import { documentsRouter } from "@/routes/documents.router";
 import { healthRouter } from "@/routes/health.router";
+import { valuesRouter } from "@/routes/values.router";
 
 const REQUEST_ID_HEADER = "x-request-id";
 
@@ -28,6 +29,7 @@ export function createApp(container: Container): Express {
 
     app.use(healthRouter());
     app.use(documentsRouter(container.documents));
+    app.use(valuesRouter(container.reviews));
 
     app.use(notFoundHandler);
     app.use(errorHandler);

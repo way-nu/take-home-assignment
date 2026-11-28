@@ -1,4 +1,4 @@
-import { EXTRACTION_QUEUE, type ExtractJobData } from "@app/adapters";
+import { EXTRACTION_QUEUE, type ExtractJobData } from "@app/adapters/bullmq";
 import { RECONCILE_INTERVAL_MS } from "@app/core";
 import { Worker } from "bullmq";
 import { getConfig } from "@/config";

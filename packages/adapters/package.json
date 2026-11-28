@@ -4,7 +4,9 @@
     "private": true,
     "type": "module",
     "exports": {
-        ".": "./src/index.ts",
+        "./bullmq": "./src/bullmq/index.ts",
+        "./gemini": "./src/gemini/index.ts",
+        "./unpdf": "./src/unpdf/index.ts",
         "./fakes": "./src/fakes/index.ts"
     },
     "scripts": {

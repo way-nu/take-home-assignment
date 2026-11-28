@@ -7,10 +7,10 @@ import {
     GapCodeSchema,
     type Progress,
     type Review,
-    type ReviewState,
     type ValueView,
     type VersionSummary,
 } from "@app/contracts";
+import { reviewStateOf, toReview } from "../reviews";
 import type { DocumentRow, PreviousValueRow, ReviewRow, ValueRow, VersionRow } from "./repository";
 
 /** JSON column -> typed value. Parsed, never cast: a bad row fails here instead of reaching the client. */
@@ -20,13 +20,6 @@ function fieldValue(json: unknown): FieldValue | null {
 
 function gapOf(row: Pick<ValueRow, "gapCode" | "gapReason">): Gap | null {
     return row.gapCode ? { code: GapCodeSchema.parse(row.gapCode), reason: row.gapReason ?? "" } : null;
-}
-
-/** No review: pending (gaps too). A copied review: carried over. Otherwise the action. */
-export function reviewStateOf(review: Pick<ReviewRow, "action" | "carriedFromReviewId"> | undefined): ReviewState {
-    if (!review) return "pending";
-    if (review.carriedFromReviewId) return "carried_over";
-    return review.action === "approve" ? "approved" : "corrected";
 }
 
 /** Buckets don't overlap: unreviewed gaps count as `gaps`, not `pending`. */
@@ -65,15 +58,8 @@ export function toVersionSummary(row: VersionRow, progress: Progress | null): Ve
     };
 }
 
-function toReview(row: ReviewRow, reviewVersions: ReadonlyMap<string, number>): Review {
-    return {
-        id: row.id,
-        action: row.action,
-        correctedValue: fieldValue(row.correctedValue),
-        note: row.note,
-        carriedFromVersion: row.carriedFromReviewId ? (reviewVersions.get(row.carriedFromReviewId) ?? null) : null,
-        createdAt: row.createdAt.toISOString(),
-    };
+function reviewOf(row: ReviewRow, reviewVersions: ReadonlyMap<string, number>): Review {
+    return toReview(row, row.carriedFromReviewId ? (reviewVersions.get(row.carriedFromReviewId) ?? null) : null);
 }
 
 export function toValueView(
@@ -96,14 +82,14 @@ export function toValueView(
         gap: gapOf(row),
         changeStatus: row.changeStatus,
         reviewState: reviewStateOf(latest),
-        latestReview: latest ? toReview(latest, reviewVersions) : null,
+        latestReview: latest ? reviewOf(latest, reviewVersions) : null,
         previous: previous
             ? {
                   version: previous.version.version,
                   value: fieldValue(previous.value),
                   evidence: previous.evidence,
                   gap: gapOf(previous),
-                  review: previousReview ? toReview(previousReview, reviewVersions) : null,
+                  review: previousReview ? reviewOf(previousReview, reviewVersions) : null,
               }
             : null,
     };

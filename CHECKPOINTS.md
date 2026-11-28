@@ -11,8 +11,8 @@ Status: ✅ done · 🔄 in progress · ⏳ next
 | CP1 | Data foundation                    | ✅     |
 | CP2 | Documents API + upload             | ✅     |
 | CP3 | Extraction worker                  | ✅     |
-| CP4 | Review + carry-over, full UI on API | ⏳ next |
-| CP5 | Resilience checks + README         | ⏳     |
+| CP4 | Review + carry-over, full UI on API | ✅     |
+| CP5 | Resilience checks + README         | ⏳ next |
 
 ---
 

@@ -87,5 +87,55 @@ test("an unknown document shows not found", async ({ page }) => {
     await expect(page.getByTestId("document-detail-error")).toContainText("Document not found");
 });
 
-// Needs the review endpoint (CP4).
-test.fixme("full flow: upload → extract → review → v2 → carry-over", async () => {});
+test("Brief §3 full flow: upload → extract → review → v2 → only changed values come back for review", async ({
+    page,
+}) => {
+    test.setTimeout(240_000); // two real Gemini calls
+    const value = (field: string) => page.locator(`[data-testid="document-detail-value"][data-field="${field}"]`);
+
+    const id = await uploadFromList(page, "invoice", "invoice-001.pdf");
+    await page.goto(`/documents/${id}`);
+    await expect(page.getByTestId("document-detail-status")).toHaveText("Extracted", { timeout: 90_000 });
+
+    // Review v1 like the LLD: approve four, correct the vendor's casing.
+    for (const field of ["invoice_number", "issue_date", "due_date", "total_amount"]) {
+        await value(field).getByTestId("document-detail-approve").click();
+        await expect(value(field).getByTestId("document-detail-value-state")).toHaveText("Approved");
+    }
+    await value("vendor_name").getByTestId("document-detail-correct").click();
+    await page.getByTestId("document-detail-correct-value").fill("Meridian Office Supplies LLC");
+    await page.getByTestId("document-detail-correct-note").fill("Casing as registered");
+    await page.getByTestId("document-detail-correct-save").click();
+    await expect(value("vendor_name").getByTestId("document-detail-value-state")).toHaveText("Corrected");
+    await expect(page.getByTestId("document-detail-summary")).toContainText("All 5 reviewed");
+
+    // Upload v2: the reviewer stays on v1 while it extracts, then the page moves to v2 by itself.
+    await page.getByTestId("document-detail-upload-version").click();
+    await page.getByTestId("upload-dialog-file").setInputFiles(FIXTURE_PDF("invoice-001.v2.pdf"));
+    await page.getByTestId("upload-dialog-submit").click();
+    await expect(page.getByTestId("document-detail-version-pill").last()).toHaveText("v2 · current", {
+        timeout: 90_000,
+    });
+
+    await expect(page.getByTestId("document-detail-summary")).toContainText("2 values changed in v2 and need review.");
+    await expect(page.getByTestId("document-detail-summary")).toContainText(
+        "3 carried over from v1 with their reviews",
+    );
+    await expect(value("total_amount")).toHaveAttribute("data-change", "changed");
+    await expect(value("total_amount").getByTestId("document-detail-previous")).toContainText("$5,230.29");
+    await expect(value("total_amount").getByTestId("document-detail-previous")).toContainText("Approved on v1");
+    await expect(value("due_date")).toHaveAttribute("data-change", "changed");
+    await expect(value("vendor_name").getByTestId("document-detail-value-state")).toHaveText(
+        "Carried over · Corrected",
+    );
+    await expect(value("invoice_number").getByTestId("document-detail-value-state")).toHaveText(
+        "Carried over · Approved",
+    );
+
+    // Approving a changed value finishes the review; v1 stays readable but read-only.
+    await value("total_amount").getByTestId("document-detail-approve").click();
+    await expect(page.getByTestId("document-detail-section-changed")).toContainText("Needs review · 1");
+    await page.goto(`/documents/${id}?version=1`);
+    await expect(page.getByTestId("document-detail-banner-readonly")).toBeVisible();
+    await expect(page.getByTestId("document-detail-approve")).toHaveCount(0);
+});

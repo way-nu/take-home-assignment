@@ -3,7 +3,8 @@
 
 FROM node:22-alpine AS base
 RUN npm install -g pnpm@12.23.0 turbo@2.11.13
-# One pnpm store shared by every build (BuildKit cache mount): packages are downloaded once, not on every rebuild.
+# BuildKit cache mounts shared by every build: the pnpm store and Prisma's engine downloads (its postinstall fetches
+# the migration engine), so both download once instead of on every rebuild.
 ENV PNPM_STORE_DIR=/pnpm-store
 WORKDIR /repo
 
@@ -19,7 +20,7 @@ ARG API_URL=http://api:4000
 ENV API_URL=${API_URL}
 ENV NEXT_TELEMETRY_DISABLED=1 TURBO_TELEMETRY_DISABLED=1
 COPY --from=pruner /repo/out/json/ .
-RUN --mount=type=cache,id=pnpm-store,target=/pnpm-store pnpm install --frozen-lockfile --store-dir /pnpm-store
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm-store --mount=type=cache,id=prisma-engines,target=/root/.cache/prisma pnpm install --frozen-lockfile --store-dir /pnpm-store
 COPY --from=pruner /repo/out/full/ .
 RUN turbo run build --filter=${APP}
 
@@ -28,7 +29,7 @@ FROM base AS migrate
 # Prisma's schema engine needs OpenSSL on Alpine.
 RUN apk add --no-cache openssl
 COPY --from=pruner /repo/out/json/ .
-RUN --mount=type=cache,id=pnpm-store,target=/pnpm-store pnpm install --frozen-lockfile --store-dir /pnpm-store
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm-store --mount=type=cache,id=prisma-engines,target=/root/.cache/prisma pnpm install --frozen-lockfile --store-dir /pnpm-store
 COPY --from=pruner /repo/out/full/ .
 COPY --from=pruner /repo/fixtures ./fixtures
 RUN pnpm --filter @app/db generate
@@ -37,7 +38,7 @@ CMD ["sh", "-c", "pnpm --filter @app/db migrate:deploy && pnpm --filter @app/db 
 # ---- api ----
 FROM base AS api-deps
 COPY --from=pruner /repo/out/json/ .
-RUN --mount=type=cache,id=pnpm-store,target=/pnpm-store pnpm install --frozen-lockfile --store-dir /pnpm-store --prod --filter api
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm-store --mount=type=cache,id=prisma-engines,target=/root/.cache/prisma pnpm install --frozen-lockfile --store-dir /pnpm-store --prod --filter api
 
 FROM node:22-alpine AS api
 WORKDIR /repo
@@ -53,7 +54,7 @@ CMD ["node", "apps/api/dist/main.mjs"]
 # ---- worker ----
 FROM base AS worker-deps
 COPY --from=pruner /repo/out/json/ .
-RUN --mount=type=cache,id=pnpm-store,target=/pnpm-store pnpm install --frozen-lockfile --store-dir /pnpm-store --prod --filter worker
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm-store --mount=type=cache,id=prisma-engines,target=/root/.cache/prisma pnpm install --frozen-lockfile --store-dir /pnpm-store --prod --filter worker
 
 FROM node:22-alpine AS worker
 WORKDIR /repo

@@ -1,4 +1,4 @@
-import type { ExtractJobData } from "@app/adapters";
+import type { ExtractJobData } from "@app/adapters/bullmq";
 import type { ExtractionService } from "@app/core";
 import type { Job } from "bullmq";
 import type { Logger } from "pino";
